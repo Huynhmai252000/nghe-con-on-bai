@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nghé con ôn bài</title>
+<meta name="claude:search" content="Trò chơi ôn tập cuối học kì I lớp 4 gồm hai môn: Lịch sử và Địa lí, Khoa học. Bé chọn đáp án A, B, C, đúng sai, điền từ, sơ đồ, nối cột, thi thử 10 câu; học 16 câu tự luận qua ba bước: đọc bài có từ khóa tô đậm và nghe đọc, xem hình rồi che bài, trả bài bằng gõ hoặc nói để chấm điểm. Nhiều màu, có chú nghé đội nón lá. Còn gọi là quiz, flashcard lớp 4.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--sky:#5fd0ee;--sun:#ffd130;--ink:#24304f;--red:#e8452f;--blue:#1c62c9;--pink:#e23a86;--leaf:#177a3c;--ok:#137a3a;--no:#c62f1d}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sun);color:var(--ink);font:600 17px/1.4 "Baloo 2","Trebuchet MS",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;min-height:48px}
+button:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
+h1,h2,p{margin:0}h1{font-size:34px;line-height:1.1;font-weight:800}
+.wrap{max-width:640px;margin:auto;padding:0 16px 28px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="nghe" viewBox="0 0 200 190">
+<path d="M42 92Q6 84 8 112Q24 128 54 114ZM158 92Q194 84 192 112Q176 128 146 114Z" fill="#6b4a3f"/>
+<path d="M40 98Q18 94 18 110Q30 118 50 110ZM160 98Q182 94 182 110Q170 118 150 110Z" fill="#f2a08f"/>
+<path d="M100 58C56 58 44 88 48 118C51 150 66 182 100 182S149 150 152 118C156 88 144 58 100 58Z" fill="#835c4e"/>
+<path d="M128 62C146 72 155 92 152 118C149 150 134 182 100 182C130 168 138 120 128 62Z" fill="#6b4a3f"/>
+<ellipse cx="100" cy="150" rx="41" ry="31" fill="#f6c3ae"/>
+<ellipse cx="85" cy="142" rx="5" ry="7" fill="#a5604f"/><ellipse cx="115" cy="142" rx="5" ry="7" fill="#a5604f"/>
+<circle cx="74" cy="105" r="12" fill="#fff"/><circle cx="126" cy="105" r="12" fill="#fff"/>
+<circle cx="76" cy="106" r="8" fill="#24304f"/><circle cx="124" cy="106" r="8" fill="#24304f"/>
+<circle cx="79" cy="102" r="3" fill="#fff"/><circle cx="127" cy="102" r="3" fill="#fff"/>
+<circle cx="58" cy="124" r="8" fill="#f08a7a"/><circle cx="142" cy="124" r="8" fill="#f08a7a"/>
+<path d="M22 82Q100 14 100 8Q100 14 178 82Q100 102 22 82Z" fill="#ffe9a8"/>
+<path d="M100 8Q100 14 178 82Q146 91 112 92Q124 50 100 8Z" fill="#f0c564"/>
+<path d="M66 50Q100 62 134 50M46 66Q100 82 154 66" fill="none" stroke="#c9973c" stroke-width="3"/>
+</symbol>
+<symbol id="happy" viewBox="0 0 200 190"><use href="#nghe"/><path d="M80 158Q100 180 120 158Z" fill="#a8322a"/></symbol>
+<symbol id="oops" viewBox="0 0 200 190"><use href="#nghe"/><ellipse cx="100" cy="166" rx="7" ry="8" fill="#a8322a"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7L12 17.7 5.7 21.1l1.3-7L1.8 9.2l7.1-.9z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+<symbol id="flower" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="6" r="5"/><circle cx="18" cy="10.500" r="5"/><circle cx="15.700" cy="17.500" r="5"/><circle cx="8.300" cy="17.500" r="5"/><circle cx="6" cy="10.500" r="5"/></g><circle cx="12" cy="12.500" r="4" fill="#e8452f"/></symbol>
+</defs></svg>
+
+<label id="haptic" aria-hidden="true" style="position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden;opacity:0"><input type="checkbox" switch tabindex="-1"></label>
+<main id="home">
+<style>
+#hero{position:relative;background:var(--sky);overflow:hidden}
+#hero svg.scene{display:block;width:100%;height:clamp(250px,40vh,360px)}
+#hero h1{position:absolute;top:16px;left:0;right:0;text-align:center;padding:0 16px}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-top:4px}
+.menu button{border-radius:22px;padding:12px 12px 10px;color:#fff;text-align:left;display:flex;flex-direction:column;gap:2px;box-shadow:0 6px 0 rgba(36,48,79,.35);font-size:20px;line-height:1.15;font-weight:800}
+.menu button:active{transform:translateY(5px);box-shadow:0 1px 0 rgba(36,48,79,.35)}
+.menu small{font-size:14px;font-weight:600}
+.menu svg.ic{width:46px;height:46px}
+.stars{display:flex;gap:3px;color:rgba(0,0,0,.28);margin-top:4px}.stars svg{width:22px;height:22px}.stars .on{color:#ffe14a}
+#exam,#kexam,#tuluan{grid-column:1/-1;background:var(--ink)}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:10px 0 14px}
+.tabs button{background:#fff;border-radius:18px;font-size:21px;font-weight:800;line-height:1.1;padding:9px 6px;border:4px solid #fff}
+.tabs small{display:block;font-size:14px;font-weight:600;margin-top:2px}
+.tabs [aria-pressed=true]{border-color:var(--ink);box-shadow:0 5px 0 var(--ink)}
+</style>
+<div id="hero">
+<svg class="scene" viewBox="0 0 640 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle cx="500" cy="120" r="48" fill="#fff3a6"/><circle cx="500" cy="120" r="36" fill="#ffd130"/>
+<path d="M0 230L90 130L150 185L250 88L350 190L430 135L540 215L640 150V360H0Z" fill="#7f9be6"/>
+<path d="M250 88L350 190L300 200L262 140ZM90 130L150 185L120 210L96 165ZM430 135L540 215L480 220L440 170Z" fill="#6480d1"/>
+<path d="M250 88L222 116L240 112L252 124L264 108L279 117Z" fill="#fff"/>
+<path d="M0 250Q160 180 320 240T640 220V360H0Z" fill="#37b26a"/>
+<path d="M0 274Q160 206 320 264T640 246V360H0Z" fill="#8bd450"/>
+<path d="M0 296Q160 232 320 286T640 270V360H0Z" fill="#37b26a"/>
+<path d="M0 318Q160 258 320 308T640 294V360H0Z" fill="#c5e34d"/>
+<path d="M0 340Q160 288 320 330T640 320V360H0Z" fill="#ffd130"/>
+<g transform="translate(448 212)"><path d="M10 30H80V62H10Z" fill="#a8562f"/><path d="M-4 34Q14 18 20 0H70Q76 18 94 34Z" fill="#e8452f"/><path d="M38 40H54V62H38Z" fill="#5b2c18"/><path d="M14 62V76M76 62V76M45 62V76" stroke="#5b2c18" stroke-width="5"/></g>
+<use href="#happy" x="225" y="158" width="190" height="180"/>
+</svg>
+<h1>Nghé con ôn bài</h1>
+</div>
+<div class="wrap">
+<div class="tabs" id="tabs" role="group" aria-label="Chọn môn"></div>
+<div class="menu" id="menu"></div>
+</div>
+</main>
+
+<main id="play" hidden>
+<style>
+#play{min-height:100%;background:var(--c);transition:background .3s}
+.top{display:flex;align-items:center;gap:12px;padding:12px 0}
+.top button{width:48px;flex:none;border-radius:50%;background:#fff;padding:0;display:grid;place-items:center}
+.bar{flex:1;height:18px;border-radius:9px;background:rgba(0,0,0,.25);overflow:hidden}.bar i{display:block;height:100%;background:#ffe14a;border-radius:9px;transition:width .3s}
+.top b{color:#fff;font-size:18px}
+.card{background:#fff;border-radius:26px;padding:18px 18px 20px;position:relative;margin-top:62px}
+.card>svg{position:absolute;width:92px;height:88px;top:-66px;right:16px}
+.card h2{font-size:22px;line-height:1.3;font-weight:700}
+.card .do{font-size:15px;color:#4a5679;margin-bottom:4px;padding-right:100px}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border-radius:18px;padding:9px 12px;font-size:18px;line-height:1.25;box-shadow:0 5px 0 rgba(0,0,0,.25);min-height:58px}
+.opt b{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:21px}
+.opt.ok{background:#c9f5d3;outline:4px solid var(--ok)}
+.tf{grid-template-columns:repeat(2,minmax(0,1fr))}.tf .opt{flex-direction:column;justify-content:center;font-size:26px;font-weight:800;padding:16px 8px;min-height:130px}
+.tf .opt b{width:56px;height:56px}
+#fb{margin-top:16px;border-radius:22px;padding:14px 16px;background:#fff}
+#fb strong{font-size:21px;display:block}#fb.good strong{color:var(--ok)}#fb.bad strong{color:var(--no)}
+.go{display:block;width:100%;margin-top:12px;background:var(--sun);color:var(--ink);border-radius:18px;font-size:20px;font-weight:800;min-height:54px;box-shadow:0 5px 0 #b98a00}
+.go:disabled{opacity:.55;cursor:default}
+.para{font-size:20px;line-height:2.25;margin-top:6px}
+.slot{display:inline-block;min-width:90px;min-height:44px;line-height:1.2;padding:8px 12px;border-radius:14px;border:3px dashed #7b86a8;background:#eef3ff;vertical-align:middle;text-align:center;font-size:18px}
+.slot.cur{border-color:var(--pink);background:#ffe6f2}.slot.full{border-style:solid;font-weight:700}.slot.ok{border-color:var(--ok);background:#c9f5d3}.slot.no{border-color:var(--no);background:#ffd9d2}
+.tl-list{display:grid;gap:10px}
+.tl-list h1{color:#fff;margin:4px 0 6px}
+.tl-list button{background:#fff;border-radius:20px;padding:12px 14px;text-align:left;font-size:17px;line-height:1.3;box-shadow:0 5px 0 rgba(0,0,0,.25);display:grid;gap:10px}
+.pips{display:flex;gap:6px}.pips i{width:30px;height:30px;border-radius:50%;background:#dfe5f0;color:#5a6684;display:grid;place-items:center;font-style:normal;font-size:15px;font-weight:800}.pips .on{background:var(--ok);color:#fff}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.steps button{background:rgba(255,255,255,.22);color:#fff;border-radius:16px;font-size:17px;font-weight:800;padding:6px 4px;line-height:1.15}
+.steps small{display:block;font-size:13px;font-weight:600}
+.steps [aria-selected=true]{background:var(--sun);color:var(--ink)}
+.sheet{background:#fff;border-radius:24px;padding:18px}
+.ans p{font-size:20px;line-height:1.6;padding:4px 8px;border-radius:12px;font-weight:500}.ans p+p{margin-top:6px}
+.ans mark{background:#ffe678;color:var(--ink);font-weight:800;border-radius:6px;padding:1px 5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ans .say{background:#d8f3ff}
+.ans .hide,.ans .hide mark{background:#0b6f86;color:transparent;user-select:none;cursor:pointer}
+.ans p.hide{background:repeating-linear-gradient(45deg,#0b6f86 0 12px,#0d7d97 12px 24px)}.ans p.hide mark{background:none}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.tools button{flex:1 1 130px;border-radius:16px;background:#e6edfb;font-weight:700;padding:8px 12px;font-size:17px}
+#cv button{flex:1 1 84px;padding:6px 4px;font-size:15px;line-height:1.15}.tools [aria-pressed=true]{background:var(--ink);color:#fff}
+.tools .sound{background:var(--pink);background:#c72a72;color:#fff}
+.done{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;background:#fff;border:3px solid var(--ok);border-radius:18px;padding:8px 14px;font-size:19px;font-weight:800;color:var(--ok);text-align:left}
+.done::before{content:"";flex:none;width:32px;height:32px;border-radius:9px;border:3px solid var(--ok)}
+.done[aria-pressed=true]{background:var(--ok);color:#fff}
+.done[aria-pressed=true]::before{border-color:#fff;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 13l5 5L20 6' fill='none' stroke='%23137a3a' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E")}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pics button{padding:0;border-radius:18px;overflow:hidden;background:#f1f4fb;display:flex;flex-direction:column;text-align:center;border:3px solid #dbe3f3}
+.pics svg{display:block;width:100%;height:auto}
+.pics span{padding:7px 8px 9px;font-size:16px;line-height:1.25;font-weight:700;flex:1;display:grid;place-items:center}
+.pics .hide span{color:#5a6684;font-weight:600}
+@media(min-width:560px){.pics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sheet+.sheet,.sheet .ans+.pics{margin-top:12px}
+.ear{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:76px;border-radius:22px;background:#c72a72;color:#fff;font-size:22px;font-weight:800;line-height:1.15;padding:10px 16px;box-shadow:0 6px 0 #7f1746;margin-bottom:16px}
+.ear svg{width:38px;height:38px;flex:none}.ear.on{background:var(--ok);box-shadow:0 6px 0 #0a4a22}.ear.on svg{animation:br 1s infinite}@keyframes br{50%{transform:scale(1.25)}}
+textarea.on{border-color:var(--ok);background:#effcf2}
+textarea{display:block;width:100%;min-height:150px;border:3px solid #b9c6e4;border-radius:18px;padding:12px 14px;font:600 18px/1.5 "Baloo 2","Trebuchet MS",sans-serif;color:var(--ink);background:#fbfcff;resize:vertical}
+textarea:focus{outline:0;border-color:var(--ink)}
+.note{font-size:15px;color:#4a5679;margin-top:8px}
+.mark{text-align:center}.mark b.big{display:block;font-size:54px;line-height:1;font-weight:800}
+.mark ul{list-style:none;margin:14px 0 0;padding:0;text-align:left}.mark li{padding:9px 12px;border-radius:14px;margin-top:8px;font-size:17px;line-height:1.3}.mark .y{background:#c9f5d3}.mark .n{background:#ffe2dc}.mark li small{display:block;font-size:14px;font-weight:700}.mark .y small{color:var(--ok)}.mark .n small{color:var(--no)}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.nav button{background:rgba(255,255,255,.22);color:#fff;border-radius:16px;font-weight:700}.nav button:disabled{opacity:.4}
+.dia{display:grid;grid-template-columns:minmax(0,1fr) 66px minmax(0,1fr);gap:8px 6px;align-items:center;text-align:center;font-size:16px;line-height:1.2;margin-top:12px}
+.dia .slot,.dia .fix{width:100%;min-width:0;min-height:56px;padding:6px 4px;font-size:16px}.dia .fix{display:grid;place-items:center;border-radius:14px;background:#e4e8f3}
+.dia .hd{font-weight:800}.dia .row{grid-column:1/-1;text-align:left;font-weight:800;color:var(--leaf);font-size:18px;margin-top:6px}
+.dia i{font-style:normal;font-size:14px;display:block}.dia i::after{content:"";display:block;height:14px;margin-top:3px;background:var(--red);clip-path:polygon(0 35%,72% 35%,72% 0,100% 50%,72% 100%,72% 65%,0 65%)}
+.opt .pic{overflow:visible;width:64px;height:64px;flex:none;margin:-4px 0}
+.pool{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.pool button{background:#fff;border-radius:16px;padding:8px 16px;font-size:18px;font-weight:700;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.cols{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 44px;margin-top:16px}
+.cols>div{display:flex;flex-direction:column;gap:12px;z-index:1}
+.cols button{flex:1 0 auto;background:#fff;border-radius:16px;padding:10px;font-size:16px;line-height:1.25;border:4px solid #fff;min-height:76px}
+.cols svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cols .sel{border-color:var(--sun);background:#fff6cf}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+.quake{animation:qk .45s}@keyframes qk{15%,55%{transform:translateX(-11px) rotate(-.6deg)}35%,75%{transform:translateX(11px) rotate(.6deg)}90%{transform:translateX(-5px)}}
+.pop{animation:pp .35s}@keyframes pp{0%{transform:scale(.7)}70%{transform:scale(1.1)}}
+#hoa{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+#hoa svg{position:absolute;left:calc(50% - 14px);top:100%;animation:toss 2.1s both}
+@keyframes toss{0%{transform:none;animation-timing-function:cubic-bezier(.1,.7,.4,1)}45%{transform:translate(var(--x),var(--u)) rotate(var(--r));animation-timing-function:cubic-bezier(.6,0,.9,.6)}100%{transform:translate(calc(var(--x)*1.25),10vh) rotate(calc(var(--r)*2))}}
+.opts.one{grid-template-columns:minmax(0,1fr)}
+.end{text-align:center;color:#fff;padding-top:6px}.end>svg.big{width:190px;height:180px}
+.end h1{font-size:38px}.end .stars{justify-content:center;margin:12px 0;color:rgba(0,0,0,.3)}.end .stars svg{width:60px;height:60px}
+.end p{font-size:20px}
+.end .alt{background:#fff;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.wrong{background:#fff;color:var(--ink);border-radius:22px;padding:16px;text-align:left;margin-top:20px}
+.wrong h2{font-size:20px}.wrong p{font-size:16px;padding:10px 0;border-top:2px solid #dfe5f5}.wrong h2+p{margin-top:8px}.wrong b{color:var(--ok);display:block}
+</style>
+<div class="wrap">
+<div class="top"><button id="exit" aria-label="Về trang chính"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M3 11L12 3L21 11M6 10V20H18V10" fill="none" stroke="#24304f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="bar"><i id="prog"></i></div><b id="count"></b></div>
+<div id="stage"></div>
+</div>
+</main>
+
+<script src="hinh.js"></script>
+<script src="tu-luan.js"></script>
+<script>
+{
+// ===== NỘI DUNG: sửa câu hỏi ở đây. Trong MC, đáp án đầu tiên là đáp án đúng; mỗi lần chơi app lấy thêm 2 trong 3 đáp án sai =====
+const MC=[
+["Phần lễ quan trọng nhất của Lễ Giỗ Tổ Hùng Vương là gì?",["Lễ rước kiệu và lễ dâng hương","Hội đua thuyền và đấu vật","Thi gói bánh chưng và kéo co","Lễ thả đèn và múa lân"],"Mọi người rước kiệu và dâng hương để tưởng nhớ các Vua Hùng."],
+["Nhà nước đầu tiên ra đời có tên là gì?",["Văn Lang","Âu Lạc","Đại Việt","Đại Cồ Việt"],"Văn Lang ra đời trước, sau đó mới đến Âu Lạc."],
+["Xòe là loại hình múa truyền thống đặc sắc của dân tộc nào?",["Thái","Mông","Dao","Kinh"],"Người Thái nắm tay nhau múa xòe thành vòng tròn."],
+["UNESCO ghi danh nghệ thuật Xòe Thái là Di sản văn hóa phi vật thể đại diện của nhân loại vào các năm nào?",["Các năm 2019, 2021","Các năm 2003, 2005","Các năm 2009, 2010","Các năm 2015, 2016"],"Đề cương của cô ghi: các năm 2019, 2021."],
+["82 bia tiến sĩ ở Văn Miếu - Quốc Tử Giám được UNESCO ghi danh là Di sản tư liệu thế giới vào năm nào?",["2010","1999","2003","2019"],"Mẹo nhớ: 2010 cũng là năm Thăng Long - Hà Nội tròn 1000 tuổi."],
+["Dân cư vùng Trung du và miền núi phía Bắc phân bố như thế nào?",["Không đều","Rất đồng đều","Chỉ tập trung trên núi cao","Chỉ tập trung ở ven biển"],"Vùng thấp đông dân hơn, vùng núi cao thưa dân hơn."],
+["Đồng bằng Bắc Bộ là vùng sản xuất lúa lớn thứ mấy của nước ta?",["Thứ hai","Thứ nhất","Thứ ba","Thứ tư"],"Đứng đầu là vùng đồng bằng ở Nam Bộ, Bắc Bộ đứng thứ hai."],
+["Dãy núi cao và đồ sộ nhất nước ta là dãy núi nào?",["Dãy Hoàng Liên Sơn","Dãy Trường Sơn","Dãy Đông Triều","Dãy Ngân Sơn"],"Đỉnh Phan-xi-păng nằm trên dãy Hoàng Liên Sơn."],
+["Đồng bằng Bắc Bộ do phù sa của hệ thống sông nào bồi đắp nên?",["Sông Hồng và sông Thái Bình","Sông Tiền và sông Hậu","Sông Mã và sông Cả","Sông Đồng Nai và sông Sài Gòn"],"Hai hệ thống sông lớn: sông Hồng và sông Thái Bình."],
+["Nền văn minh đầu tiên của người Việt cổ hình thành cách ngày nay khoảng bao nhiêu năm?",["2700 năm","500 năm","1000 năm","10 000 năm"],"Đó là nền văn minh sông Hồng, cách đây khoảng 2700 năm."],
+["Đặc điểm chính của địa hình vùng Trung du và miền núi phía Bắc là gì?",["Chủ yếu là đồi núi","Chủ yếu là đồng bằng","Chủ yếu là cồn cát ven biển","Thấp và bằng phẳng"],"Đúng như tên gọi: trung du và miền núi."],
+["Lý Thái Tổ cho dời kinh đô từ Hoa Lư về thành Đại La vào năm nào?",["Năm 1010","Năm 1009","Năm 938","Năm 1945"],"Mẹo nhớ: 1010, số 10 viết hai lần."],
+["Theo số liệu đo đạc năm 2019, đỉnh Phan-xi-păng cao bao nhiêu mét?",["3147 m","2147 m","3417 m","4137 m"],"Phan-xi-păng cao 3147 m, là đỉnh núi cao nhất nước ta."],
+["Hà Nội được UNESCO trao tặng danh hiệu Thành phố vì hòa bình vào thời gian nào?",["Ngày 16-7-1999","Ngày 2-9-1945","Ngày 10-10-1954","Ngày 30-4-1975"],"Hà Nội nhận danh hiệu này ngày 16-7-1999."],
+["Bác Hồ đọc bản Tuyên ngôn Độc lập vào thời gian nào?",["Ngày 2-9-1945","Ngày 19-8-1945","Ngày 7-5-1954","Ngày 30-4-1975"],"Ngày 2-9 là ngày Quốc khánh của nước ta."]];
+const R="Vùng Trung du và miền núi phía Bắc: ",L="Đồng bằng Bắc Bộ trồng được nhiều lúa nhờ ";
+const TF=[
+["Thăng Long - Hà Nội nằm ở trung tâm của vùng Đồng bằng Bắc Bộ.",1,"Hà Nội nằm ở trung tâm Đồng bằng Bắc Bộ."],
+["Hà Nội còn có các tên gọi khác: Đại La, Phú Xuân, Đông Đô, Đông Kinh, Thăng Long.",0,"Phú Xuân là tên cũ của Huế, không phải Hà Nội."],
+["Trung du và miền núi phía Bắc có địa hình cao nhất nước ta.",1,"Ở đây có dãy Hoàng Liên Sơn và đỉnh Phan-xi-păng."],
+["Nhà nước đầu tiên ra đời có tên là Văn Lang.",1,"Văn Lang là nhà nước của các Vua Hùng."],
+["Hoàng Diệu là Tổng đốc trấn giữ thành Hà Nội.",1,"Hoàng Diệu chỉ huy quân dân giữ thành Hà Nội chống Pháp."],
+["Lễ hội Gầu Tào, lễ hội Lồng Tồng là những lễ hội tiêu biểu ở vùng Đồng bằng Bắc Bộ.",0,"Đây là lễ hội của vùng Trung du và miền núi phía Bắc."],
+["Vua Lý Thái Tổ cho dời đô từ Hoa Lư về thành Đại La vào năm 1009.",0,"Năm dời đô là 1010."],
+["Vùng Trung du và miền núi phía Bắc có mùa đông lạnh nhất nước ta.",1,"Vùng này lạnh nhất nước ta vào mùa đông."],
+["Chợ phiên là nét văn hóa độc đáo của các dân tộc ở đồng bằng Nam Bộ.",0,"Chợ phiên vùng cao là của Trung du và miền núi phía Bắc."],
+["Lê Lợi lên ngôi vua lấy niên hiệu là Lý Thái Tổ.",0,"Lê Lợi là Lê Thái Tổ. Lý Thái Tổ là Lý Công Uẩn."],
+[R+"trồng rừng và bảo vệ rừng giúp phòng, chống thiên tai.",1,"Rừng giữ đất, giữ nước, giảm lũ quét và sạt lở."],
+[R+"phá rừng làm khu du lịch sinh thái giúp bảo vệ thiên nhiên.",0,"Phá rừng làm hại thiên nhiên và dễ gây lũ lụt."],
+[R+"xây dựng các công trình thủy lợi giúp phòng, chống thiên tai.",1,"Công trình thủy lợi giúp giảm lũ lụt và hạn hán."],
+[R+"nên làm nhà ở nơi có nguy cơ xảy ra thiên tai.",0,"Như vậy rất nguy hiểm, cần tránh xa những nơi đó."],
+[L+"nguồn nước dồi dào.",1,"Cây lúa cần nhiều nước."],
+[L+"người dân giàu kinh nghiệm sản xuất.",1,"Người dân ở đây trồng lúa từ rất lâu đời."],
+[L+"đất đai màu mỡ.",1,"Đất được phù sa sông bồi đắp nên rất màu mỡ."],
+[L+"có nhiều ruộng bậc thang.",0,"Ruộng bậc thang có ở vùng núi, không phải ở đồng bằng."]];
+const FILL=[
+["Năm 1010, vua Lý Thái Tổ cho dời _ từ _ (Ninh Bình) về thành _ (Hà Nội ngày nay) và đổi tên Đại La thành _ nghĩa là “Rồng bay lên”.",["kinh đô","Hoa Lư","Đại La","Thăng Long"],"Kinh đô dời từ Hoa Lư về Đại La, rồi đổi tên thành Thăng Long.",[]],
+["Vùng Đồng bằng Bắc Bộ tiếp giáp với vùng _, vùng _ và nước láng giềng _. Phía đông của vùng là vùng _ rộng lớn và giàu tiềm năng.",["Trung du và miền núi phía Bắc","Bắc Trung Bộ và Nam Trung Bộ","Trung Quốc","biển"],"Vùng giáp hai vùng trong nước, giáp Trung Quốc và biển.",[[0,1]]]];
+const PAIR=[
+["Đồng bằng Bắc Bộ",[["Người dân ở Đồng bằng Bắc Bộ chủ yếu là","dân tộc Kinh"],["Hệ thống đê giúp Đồng bằng Bắc Bộ","hạn chế ngập lụt và có thể trồng cấy nhiều vụ trong năm"],["Đồng bằng Bắc Bộ là","vùng sản xuất lúa lớn thứ hai cả nước"],["Vùng có nhiều nghề thủ công truyền thống như","chạm bạc, đúc đồng, dệt lụa, làm gốm"]],"dân tộc Tày"],
+["Trung du và miền núi phía Bắc",[["Khoáng sản phong phú","Thuận lợi phát triển khai thác khoáng sản"],["Sông có nhiều thác ghềnh","Tiềm năng phát triển thủy điện"],["Vùng biển có nhiều vịnh đẹp","Phát triển các ngành kinh tế biển"]],"Khai thác rừng"]];
+
+// ===== MÔN KHOA HỌC: nối tiếp vào các danh sách trên =====
+const N0=[MC.length,TF.length,FILL.length,PAIR.length];
+MC.push(
+// Chủ đề Chất: 10 câu
+["Hiện tượng nước chuyển từ thể lỏng sang thể rắn được gọi là gì?",["Đông đặc","Nóng chảy","Bay hơi","Ngưng tụ"],"Nước trong ngăn đá đông đặc thành nước đá."],
+["Gió từ cấp mấy trở lên được gọi là bão?",["Cấp 8","Cấp 3","Cấp 5","Cấp 12"],"Gió từ cấp 8 trở lên được gọi là bão."],
+["Nước có thể tồn tại ở những thể nào?",["Cả ba thể: rắn, lỏng, khí","Chỉ thể lỏng","Chỉ thể rắn và thể lỏng","Chỉ thể lỏng và thể khí"],"Nước đá là thể rắn, nước uống là thể lỏng, hơi nước là thể khí."],
+["Nước có những tính chất nào?",["Không màu, không mùi, không vị, không có hình dạng nhất định","Màu trắng, không mùi, không vị, không có hình dạng nhất định","Không màu, không mùi, không vị, có hình dạng nhất định","Không màu, có mùi, có vị ngọt, không có hình dạng nhất định"],"Nước còn chảy từ cao xuống thấp, chảy lan ra khắp mọi phía, thấm qua một số vật và hòa tan một số chất."],
+["Trong các chất: cát, đường, muối ăn, chất nào tan trong nước?",["Đường, muối ăn","Cát, đường","Cát, muối ăn","Chỉ có cát"],"Cát không tan, cát lắng xuống đáy cốc."],
+["Không khí gồm hai thành phần chính nào?",["Khí ni-tơ và khí ô-xi","Khí ô-xi và khí các-bô-níc","Khí ni-tơ và hơi nước","Khí các-bô-níc và bụi"],"Hai thành phần chính là khí ni-tơ và khí ô-xi."],
+["Thành phần nào của không khí duy trì sự cháy?",["Khí ô-xi","Khí ni-tơ","Khí các-bô-níc","Hơi nước"],"Úp cốc lên cây nến, hết khí ô-xi thì nến tắt."],
+["Nước không sạch có thể gây ra những bệnh nào?",["Đau mắt, tiêu chảy","Gãy tay, trật chân","Say nắng, cháy da","Cận thị, điếc tai"],"Vì vậy cần dùng nước sạch để uống và rửa mặt."],
+["Nước máy muốn uống an toàn ta cần làm gì?",["Đun sôi trước khi uống","Để vào tủ lạnh rồi uống","Thêm đường rồi uống","Uống ngay từ vòi"],"Đun sôi giúp diệt vi khuẩn trong nước."],
+["Không khí chuyển động từ nơi nào đến nơi nào?",["Từ nơi lạnh đến nơi nóng","Từ nơi nóng đến nơi lạnh","Từ nơi sáng đến nơi tối","Từ nơi thấp đến nơi cao"],"Không khí chuyển động từ nơi lạnh đến nơi nóng tạo thành gió."],
+// Chủ đề Năng lượng: 11 câu
+["Vật nào dưới đây cho ánh sáng truyền qua?",["Tấm kính trong","Tấm gỗ","Bức tường gạch","Quyển sách"],"Nhìn qua tấm kính trong, ta thấy được vật ở phía sau."],
+["Nhiệt được truyền như thế nào?",["Từ vật nóng hơn sang vật lạnh hơn","Từ vật lạnh hơn sang vật nóng hơn","Từ vật to hơn sang vật nhỏ hơn","Từ vật nặng hơn sang vật nhẹ hơn"],"Cầm cốc nước ấm, nhiệt truyền từ cốc sang tay."],
+["Nhạc cụ nào phát ra âm thanh nhờ sự rung động của dây?",["Đàn ghi-ta","Trống","Sáo","Kèn"],"Gảy dây đàn, dây rung động và phát ra âm thanh."],
+["Trong không khí, ánh sáng truyền theo đường nào?",["Đường thẳng","Đường cong","Đường gấp khúc","Đường tròn"],"Tia đèn pin đi theo đường thẳng."],
+["Khi ánh sáng mặt trời chiếu sau lưng em thì bóng của em đổ về phía nào?",["Phía trước mặt","Phía sau lưng","Phía bên trái","Phía bên phải"],"Bóng luôn ở phía ngược lại với nguồn sáng."],
+["Khi đọc, viết, khoảng cách từ mắt đến sách nên là bao nhiêu?",["Từ 25 cm đến 30 cm","Từ 5 cm đến 10 cm","Từ 10 cm đến 15 cm","Từ 80 cm đến 90 cm"],"Ngồi quá gần sách dễ bị cận thị."],
+["Âm thanh có thể truyền qua những chất nào?",["Chất khí, chất lỏng và chất rắn","Chỉ chất khí","Chỉ chất khí và chất lỏng","Chỉ chất rắn"],"Áp tai xuống bàn, ta vẫn nghe được tiếng gõ bàn."],
+["Nhiệt độ trung bình của cơ thể người khỏe mạnh là bao nhiêu?",["37 °C","27 °C","42 °C","100 °C"],"Nước sôi ở 100 °C, còn cơ thể khỏe mạnh khoảng 37 °C."],
+["Những vật nào dẫn nhiệt tốt?",["Bạc, đồng, nhôm, sắt","Gỗ, nhựa, xốp, len","Bông, len, gỗ, nhôm","Thủy tinh, không khí, nhựa, sắt"],"Các kim loại dẫn nhiệt tốt nên hay dùng làm nồi, chảo."],
+["Những vật nào dẫn nhiệt kém?",["Gỗ, nhựa, bông, len","Bạc, đồng, vàng, sắt","Nhôm, sắt, đồng, gỗ","Vàng, bạc, nhựa, nhôm"],"Quai nồi hay làm bằng nhựa hoặc gỗ để không bị nóng tay."],
+["Vật nào dưới đây là vật phát sáng?",["Ngọn nến đang cháy","Kính lúp","Quyển vở","Chiếc cốc"],"Ngọn nến đang cháy tự phát ra ánh sáng."],
+// Chủ đề Thực vật và động vật: 9 câu
+["Thực vật cần những yếu tố nào để sống và phát triển?",["Nước, chất khoáng, không khí, ánh sáng và nhiệt độ thích hợp","Nước, chất khoáng, không khí, bóng tối và nhiệt độ rất thấp","Nước, đường, sữa, ánh sáng và nhiệt độ thích hợp","Chất khoáng, không khí, ánh sáng và nhiệt độ rất cao"],"Đủ 5 yếu tố: nước, chất khoáng, không khí, ánh sáng, nhiệt độ thích hợp."],
+["Bộ phận nào của cây chủ yếu thực hiện quá trình quang hợp?",["Lá cây","Rễ cây","Thân cây","Hoa"],"Lá cây thu nhận ánh sáng mặt trời để quang hợp."],
+["Khi quang hợp, cây lấy vào và thải ra khí gì?",["Lấy vào khí các-bô-níc, thải ra khí ô-xi","Lấy vào khí ô-xi, thải ra khí các-bô-níc","Lấy vào khí ni-tơ, thải ra khí ô-xi","Lấy vào khí ô-xi, thải ra khí ni-tơ"],"Nhờ vậy cây xanh giúp không khí có thêm khí ô-xi."],
+["Quá trình hô hấp của cây diễn ra khi nào?",["Suốt ngày đêm","Chỉ ban ngày","Chỉ ban đêm","Chỉ khi trời mưa"],"Cây hô hấp cả ban ngày và ban đêm."],
+["Bộ phận nào của cây hút nước và chất khoáng?",["Rễ","Lá","Hoa","Quả"],"Rễ hút nước và chất khoáng từ trong đất."],
+["Trong quá trình sống, con vật thiếu yếu tố nào sẽ nhanh bị chết nhất?",["Không khí","Thức ăn","Nước uống","Ánh sáng"],"Thiếu không khí, con vật chết rất nhanh."],
+["Động vật cần những yếu tố nào để sống và phát triển?",["Thức ăn, nước, không khí, ánh sáng và nhiệt độ thích hợp","Thức ăn, nước, phân bón, ánh sáng và nhiệt độ thích hợp","Thức ăn, nước, không khí, bóng tối và nhiệt độ rất thấp","Phân bón, nước, không khí, ánh sáng và nhiệt độ rất cao"],"Đủ 5 yếu tố: thức ăn, nước, không khí (khí ô-xi), ánh sáng, nhiệt độ thích hợp."],
+["Động vật có tự tổng hợp được chất dinh dưỡng như thực vật không?",["Không","Có","Chỉ khi có ánh sáng","Chỉ khi còn nhỏ"],"Động vật phải ăn thực vật hoặc động vật khác."],
+["Con vật nào ăn cả thực vật và động vật?",["Con gà","Con bò","Con hổ","Con thỏ"],"Gà ăn cả thóc và giun. Bò, thỏ ăn thực vật. Hổ ăn động vật."]);
+TF.push(
+["Âm thanh có thể truyền qua chất khí, chất lỏng và chất rắn.",1,"Âm thanh truyền được qua cả ba chất."],
+["Các kim loại như đồng, nhôm, sắt là những vật dẫn nhiệt kém.",0,"Kim loại dẫn nhiệt tốt."],
+["Bóng của một vật thay đổi khi vị trí của vật phát sáng thay đổi.",1,"Buổi sáng bóng dài, giữa trưa bóng ngắn."],
+["Nên đọc sách ở nơi có ánh sáng quá mạnh để nhìn được rõ hơn.",0,"Ánh sáng quá mạnh có hại cho mắt."],
+["Các vật phát ra âm thanh đều rung động.",1,"Đặt tay lên mặt trống đang kêu sẽ thấy rung."],
+["Tiếng ồn không ảnh hưởng đến sức khỏe con người.",0,"Tiếng ồn gây mệt mỏi, đau đầu, mất ngủ, giảm thính giác."],
+["Âm thanh khi lan truyền ra xa sẽ mạnh lên.",0,"Càng ra xa, âm thanh càng yếu đi."],
+["Nhiệt truyền từ vật nóng hơn sang vật lạnh hơn.",1,"Nhiệt luôn truyền từ nóng sang lạnh."],
+["Không khí có thể bị nén lại hoặc dãn ra.",1,"Bơm xe đạp chính là nén không khí vào ruột xe."],
+["Hô hấp ở thực vật chỉ diễn ra vào ban ngày.",0,"Cây hô hấp suốt ngày đêm."],
+["Khi đứng càng gần nguồn âm, ta nghe âm thanh càng to.",1,"Càng gần nguồn âm nghe càng to, càng xa nghe càng nhỏ."],
+["Mặt Trăng là vật tự phát ra ánh sáng.",0,"Mặt Trăng chỉ phản chiếu ánh sáng của Mặt Trời."],
+["Không nên nhìn trực tiếp vào Mặt Trời.",1,"Ánh sáng Mặt Trời quá mạnh, làm hại mắt."]);
+const mid=t=>`<i>${t}</i>`,hd='<span class="hd">Lấy vào</span><span></span><span class="hd">Thải ra</span>';
+FILL.push(
+["Lá cây có khả năng thu nhận _ mặt trời, tự tổng hợp nên các chất _ cần cho sự sống từ khí _, nước nhờ quá trình _, đồng thời thải ra khí ô-xi.",["ánh sáng","dinh dưỡng","các-bô-níc","quang hợp"],"Quang hợp cần ánh sáng, nước và khí các-bô-níc.",[]],
+["Động vật không tự _ được các chất dinh dưỡng như thực vật. Do đó chúng phải _ thực vật, động vật khác làm _ để tổng hợp nên các chất _ cần thiết cho cơ thể.",["tổng hợp","sử dụng","thức ăn","dinh dưỡng"],"Động vật phải ăn để có chất dinh dưỡng.",[]],
+[`<div class="dia">${hd}<span class="row">Quang hợp</span>_${mid("Thực vật")}_<span class="row">Hô hấp</span>_${mid("Thực vật")}_</div>`,["Khí các-bô-níc","Khí ô-xi","Khí ô-xi","Khí các-bô-níc"],"Quang hợp và hô hấp trao đổi khí ngược nhau.",[[0,3],[1,2]],"Sự trao đổi khí của thực vật"],
+[`<div class="dia">${hd}_${mid("Động vật")}_<span class="fix">Nước</span>${mid("Động vật")}<span class="fix">Nước tiểu</span>_${mid("Động vật")}_</div>`,["Thức ăn","Các chất cặn bã","Khí ô-xi","Khí các-bô-níc"],"Động vật lấy vào thức ăn, nước, khí ô-xi và thải ra chất cặn bã, nước tiểu, khí các-bô-níc.",[[0,2],[1,3]],"Sự trao đổi chất ở động vật"]);
+PAIR.push(
+["Điều kiện sống của động vật",[["Thiếu thức ăn, nước uống","Động vật gầy yếu, chậm lớn, lâu ngày có thể bị chết"],["Thiếu không khí (khí ô-xi)","Động vật bị chết rất nhanh"],["Nhiệt độ môi trường quá thấp","Động vật tìm cách trú ẩn (gấu ngủ đông), nhiều con có thể bị chết rét"],["Thiếu ánh sáng","Động vật khó quan sát, khó di chuyển và tìm kiếm thức ăn"]],"Động vật lớn nhanh, khỏe mạnh"],
+["Sự chuyển thể của nước",[["Thể rắn → Thể lỏng","Nóng chảy"],["Thể lỏng → Thể khí","Bay hơi"],["Thể khí → Thể lỏng","Ngưng tụ"],["Thể lỏng → Thể rắn","Đông đặc"]],"Sủi bọt khí"],
+["Chăm sóc cây trồng, vật nuôi",[["Tưới nước cho cây","Cung cấp nước cho cây sống và phát triển"],["Bón phân cho cây","Cung cấp chất khoáng cho cây"],["Che chắn, sưởi ấm chuồng trại khi trời rét","Giúp vật nuôi đủ ấm, không bị chết rét"],["Dọn vệ sinh chuồng trại thường xuyên","Giữ môi trường sạch, phòng bệnh cho vật nuôi"]],"Làm cây trồng, vật nuôi lớn chậm hơn"]);
+// Hình vẽ cho đáp án
+const PIC={
+"Trống":'<path d="M10 24V46Q32 60 54 46V24Z" fill="#e8452f"/><path d="M10 26L19 50L27 32L36 52L45 32L54 46" fill="none" stroke="#ffd130" stroke-width="3"/><ellipse cx="32" cy="24" rx="22" ry="8" fill="#fff2cf" stroke="#24304f" stroke-width="2"/><path d="M20 22L6 6M42 22L58 6" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/>',
+"Sáo":'<g transform="rotate(-25 32 32)"><rect x="2" y="26" width="60" height="12" rx="5" fill="#d9a441"/><path d="M4 35H60" stroke="#a87420" stroke-width="3"/><g fill="#24304f"><circle cx="12" cy="31" r="2.600"/><circle cx="28" cy="31" r="2"/><circle cx="35" cy="31" r="2"/><circle cx="42" cy="31" r="2"/><circle cx="49" cy="31" r="2"/></g></g>',
+"Đàn ghi-ta":'<g transform="rotate(40 32 32)"><rect x="29" y="-4" width="6" height="36" fill="#6b3a1c"/><rect x="26" y="-9" width="12" height="9" rx="2" fill="#24304f"/><circle cx="32" cy="31" r="11" fill="#e08a2e"/><circle cx="32" cy="48" r="15" fill="#e08a2e"/><circle cx="32" cy="38" r="5" fill="#4a2410"/><rect x="25" y="51" width="14" height="4" fill="#4a2410"/><path d="M30.500 -4V52M33.500 -4V52" stroke="#fff" stroke-width="1"/></g>',
+"Kèn":'<path d="M4 28H40Q50 28 60 14V50Q50 36 40 36H4Z" fill="#f2b21b"/><path d="M4 33H42Q50 34 60 50Q50 36 40 36H4Z" fill="#c98a08"/><rect x="14" y="36" width="24" height="12" rx="6" fill="none" stroke="#c98a08" stroke-width="4"/><path d="M18 28V16M26 28V16M34 28V16" stroke="#24304f" stroke-width="4" stroke-linecap="round"/><rect x="1" y="25" width="5" height="14" rx="2" fill="#24304f"/>',
+"Ngọn nến đang cháy":'<circle cx="32" cy="16" r="15" fill="#fff0a8"/><path d="M32 2Q44 16 32 26Q20 16 32 2Z" fill="#ff8a1f"/><path d="M32 12Q38 19 32 25Q26 19 32 12Z" fill="#ffe14a"/><path d="M32 24V30" stroke="#24304f" stroke-width="2"/><rect x="23" y="29" width="18" height="26" rx="2" fill="#e23a86"/><path d="M35 29H41V55H35Z" fill="#b41f60"/><rect x="13" y="54" width="38" height="6" rx="3" fill="#6b7694"/>',
+"Kính lúp":'<path d="M40 40L56 57" stroke="#6b3a1c" stroke-width="8" stroke-linecap="round"/><circle cx="26" cy="26" r="19" fill="#cdeefb" stroke="#24304f" stroke-width="5"/><path d="M15 24Q17 15 26 14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',
+"Quyển vở":'<path d="M3 14Q18 8 32 15V54Q18 47 3 52Z" fill="#fff" stroke="#1c62c9" stroke-width="3"/><path d="M61 14Q46 8 32 15V54Q46 47 61 52Z" fill="#e8f0ff" stroke="#1c62c9" stroke-width="3"/><path d="M9 23Q18 20 26 23M9 32Q18 29 26 32M38 23Q46 20 55 23M38 32Q46 29 55 32" fill="none" stroke="#8fa3cf" stroke-width="2.500"/>',
+"Chiếc cốc":'<path d="M44 20H50Q59 20 59 31T48 43H42" fill="none" stroke="#0b6f86" stroke-width="5"/><path d="M10 10H48L44 56H14Z" fill="#26a5bd"/><path d="M36 10H48L44 56H34Z" fill="#0b7f97"/><ellipse cx="29" cy="10" rx="19" ry="4" fill="#0b5566"/>'};
+// ===== HẾT NỘI DUNG =====
+
+const $=s=>document.querySelector(s),stage=$("#stage");
+const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const ic=p=>`<svg class="ic" viewBox="0 0 48 48" aria-hidden="true">${p}</svg>`;
+const IC={mc:ic('<circle cx="14" cy="14" r="11" fill="#ffd130"/><circle cx="35" cy="14" r="9" fill="#fff"/><circle cx="14" cy="36" r="9" fill="#fff"/><circle cx="35" cy="36" r="9" fill="#fff"/><path d="M9 14l4 4 7-8" fill="none" stroke="#24304f" stroke-width="4" stroke-linecap="round"/>'),tf:ic('<rect x="2" y="8" width="21" height="32" rx="7" fill="#fff"/><rect x="25" y="8" width="21" height="32" rx="7" fill="#ffd130"/><path d="M7 24l4 5 7-9M30 19l11 11M41 19L30 30" fill="none" stroke="#24304f" stroke-width="4" stroke-linecap="round"/>'),fill:ic('<path d="M4 38H44" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="7 9"/><path d="M12 28L32 6L41 14L21 35L10 37Z" fill="#ffd130"/><path d="M12 28L21 35L10 37Z" fill="#fff"/>'),pair:ic('<path d="M11 11L37 36M11 36L37 11" stroke="#fff" stroke-width="5"/><circle cx="10" cy="11" r="8" fill="#ffd130"/><circle cx="10" cy="37" r="8" fill="#fff"/><circle cx="38" cy="11" r="8" fill="#fff"/><circle cx="38" cy="37" r="8" fill="#ffd130"/>'),
+drop:ic('<path d="M24 3Q42 24 40 32A16 14 0 0 1 8 32Q6 24 24 3Z" fill="#fff"/><path d="M15 31Q16 39 24 40" fill="none" stroke="#5fd0ee" stroke-width="4" stroke-linecap="round"/>'),
+sun:ic('<path d="M24 2V46M2 24H46M8 8L40 40M40 8L8 40" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="24" r="13" fill="#ffd130"/>'),
+pen:ic('<path d="M8 4H40V44H8Z" fill="#fff"/><path d="M14 13H34M14 21H34M14 29H25" stroke="#8fb9c6" stroke-width="3"/><path d="M24 40L41 18L47 23L31 44L23 46Z" fill="#ffd130" stroke="#24304f" stroke-width="2"/>'),
+leaf:ic('<path d="M6 42Q0 8 44 4Q46 44 12 38Z" fill="#c5e34d"/><path d="M5 45Q16 24 34 14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>')};
+const SUB={sd:"Sử Địa",kh:"Khoa học"};
+const [m0,t0,f0,p0]=N0,m1=m0+10,m2=m0+21,INK="#24304f",EX="10 câu ngẫu nhiên, chấm điểm 10";
+// mã trò: [tên, mô tả, màu, hình, môn, loại, từ câu, đến trước câu]
+const G={
+mc:["Chọn ABC",m0+" câu","#c93a26",IC.mc,"sd","mc",0,m0],
+tf:["Đúng hay sai",t0+" câu","#1c62c9",IC.tf,"sd","tf",0,t0],
+fill:["Điền từ","2 đoạn văn","#c72a72",IC.fill,"sd","fill",0,f0],
+pair:["Nối cột","2 bảng","#177a3c",IC.pair,"sd","pair",0,p0],
+exam:["Thi thử",EX,INK,"","sd","exam"],
+k1:["Chất","Chọn ABC, 10 câu","#0b6f86",IC.drop,"kh","mc",m0,m1],
+k2:["Năng lượng","Chọn ABC, 11 câu","#b84a08",IC.sun,"kh","mc",m1,m2],
+k3:["Thực vật, động vật","Chọn ABC, 9 câu","#177a3c",IC.leaf,"kh","mc",m2,MC.length],
+ktf:["Đúng hay sai",TF.length-t0+" câu","#1c62c9",IC.tf,"kh","tf",t0,TF.length],
+kfill:["Điền từ, sơ đồ","2 đoạn văn, 2 sơ đồ","#c72a72",IC.fill,"kh","fill",f0,FILL.length],
+kpair:["Nối cột","3 bảng","#7a35b8",IC.pair,"kh","pair",p0,PAIR.length],
+kexam:["Thi thử",EX,INK,"","kh","exam"]};
+const COL=["#c93a26","#1c62c9","#177a3c","#a92d8c"];
+let best={};try{best=JSON.parse(localStorage.getItem("nghe-sao"))||{}}catch{}
+let sub="sd";try{if(localStorage.getItem("nghe-mon")=="kh")sub="kh"}catch{}
+let T=null,tlp={};try{tlp=JSON.parse(localStorage.getItem("nghe-tuluan"))||{}}catch{}
+let S=null; // {g,qs:[[loại,số,thứ tự]],i,pts,bad:[],done}
+const stars=n=>`<span class="stars" role="img" aria-label="${n} trên 3 sao">${[1,2,3].map(k=>`<svg class="${k<=n?"on":""}"><use href="#star"/></svg>`).join("")}</span>`;
+
+let ac;const beep=(...n)=>{try{ac??=new AudioContext;ac.resume();n.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.11;o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.23)})}catch{}};
+
+// Sai: không kêu, chỉ rung. Android dùng vibrate, iPhone thử qua công tắc ẩn, và cả màn hình lắc
+const buzz=()=>{const tick=()=>{try{$("#haptic").click()}catch{}};
+ try{if(navigator.vibrate)navigator.vibrate([130,70,130]);else{tick();setTimeout(tick,120)}}catch{}
+ const w=$("#play .wrap");w.classList.remove("quake");void w.offsetWidth;w.classList.add("quake")};
+// Tung hoa khi trả lời đúng
+const toss=(n=36)=>{if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;$("#hoa")?.remove();const d=document.createElement("div"),v=(a,b)=>a+Math.random()*(b-a);d.id="hoa";d.setAttribute("aria-hidden","true");
+ d.innerHTML=Array.from({length:n},(_,i)=>{const z=v(20,38);return `<svg style="width:${z}px;height:${z}px;color:${["#ff5fa2","#ffe14a","#fff","#ff8a3d","#b9f06a","#7fe0ff"][i%6]};--x:${v(-48,48)}vw;--u:${v(-85,-35)}vh;--r:${v(-500,500)}deg;animation-delay:${v(0,.18)}s"><use href="#flower"/></svg>`}).join("");
+ document.body.append(d);setTimeout(()=>d.remove(),2400)};
+
+function home(){const stay=!$("#home").hidden;hush();S=T=null;$("#play").hidden=true;$("#home").hidden=false;
+ const mine=Object.entries(G).filter(([,x])=>x[4]==sub);
+ $("#tabs").innerHTML=Object.entries(SUB).map(([k,t])=>{const g=Object.keys(G).filter(x=>G[x][4]==k);return `<button id="mon-${k}" aria-pressed="${k==sub}">${t}<small>${g.reduce((n,x)=>n+(best[x]||0),0)}/${g.length*3} sao</small></button>`}).join("");
+ for(const k in SUB)$("#mon-"+k).onclick=()=>{sub=k;try{localStorage.setItem("nghe-mon",k)}catch{}home();$("#mon-"+k).focus({preventScroll:true})};
+ const tl=TULUAN.filter(x=>x.m==sub),good=tl.filter(x=>(tlp[x.id]?.d??0)>=8).length;
+ const pen=`<button id="tuluan" style="background:#0b6f86;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 12px">${IC.pen}<span>Tự luận<small style="display:block">${tl.length} câu: đọc bài, xem hình, trả bài. ${good?`Đã giỏi ${good} câu`:""}</small></span></button>`;
+ $("#menu").innerHTML=pen+mine.map(([k,[t,d,c,i]])=>`<button id="${k}" style="background:${c}">${i}<span>${t}</span><small>${d}</small>${stars(best[k]||0)}</button>`).join("");
+ for(const [k] of mine)$("#"+k).onclick=()=>start(k);$("#tuluan").onclick=()=>{T={m:sub,i:null,tab:0,cv:0};list()};if(!stay)scrollTo(0,0)}
+const four=()=>mix([0,1,2,3]);
+function start(g,qs){
+ T=null;
+ const [,,,,su,ty,lo,hi]=G[g];
+ const all=(t,a,b)=>mix(Array.from({length:b-a},(_,k)=>[t,a+k,t=="fill"?four():mix([0,...mix([1,2,3]).slice(0,2)])]));
+ qs??=ty=="exam"?mix([...all("mc",...(su=="sd"?[0,m0]:[m0,MC.length])).slice(0,6),...all("tf",...(su=="sd"?[0,t0]:[t0,TF.length])).slice(0,4)]):ty=="mc"||ty=="tf"?all(ty,lo,hi):all(ty,lo,hi).sort((x,y)=>x[1]-y[1]);
+ S={g,qs,i:0,pts:0,bad:[],retry:arguments.length>1};show()}
+function show(){
+ $("#home").hidden=true;$("#play").hidden=false;$("#play").style.setProperty("--c",G[S.g][2]);
+ const n=S.qs.length;$("#prog").style.width=S.i/n*100+"%";$("#count").textContent=S.i<n?`${S.i+1}/${n}`:"";
+ scrollTo(0,0);
+ if(S.i>=n)return end();
+ const q=S.qs[S.i];({mc:ask,tf:ask,fill,pair})[q[0]](q)}
+const card=(d,h)=>`<div class="card"><svg aria-hidden="true"><use id="face" href="#nghe"/></svg><p class="do">${d}</p>${h}</div>`;
+const face=f=>{const e=$("#face");e.setAttribute("href","#"+f);e.parentNode.classList.remove("pop");void e.getBoundingClientRect();e.parentNode.classList.add("pop")};
+function next(ok,why){
+ if(ok)S.pts++;else S.bad.push(S.qs[S.i]);
+ face(ok?"happy":"oops");if(ok){beep(523,659,784);toss()}else buzz();
+ $("#prog").style.width=(S.i+1)/S.qs.length*100+"%";
+ const f=document.createElement("div");f.id="fb";f.className=ok?"good":"bad";f.setAttribute("role","status");
+ f.innerHTML=`<strong>${ok?mix(["Đúng rồi, giỏi quá!","Chính xác!","Tuyệt vời!"])[0]:"Chưa đúng, nhớ nhé:"}</strong>${why}<button class="go" id="next">${S.i+1<S.qs.length?"Câu tiếp theo":"Xem kết quả"}</button>`;
+ stage.append(f);$("#next").onclick=()=>{S.i++;show()};
+ f.scrollIntoView({block:"nearest",behavior:"smooth"})}
+
+function ask([t,i,ord]){
+ const tf=t=="tf",[q,a,why]=(tf?TF:MC)[i];
+ const o=tf?[["Đúng",a==1],["Sai",a==0]]:ord.map(k=>[a[k],k==0]);
+ const mark=['<path d="M5 13l5 5L20 6"/>','<path d="M6 6l12 12M18 6L6 18"/>'];
+ stage.innerHTML=card(tf?"Câu này đúng hay sai?":"Chọn một đáp án đúng",`<h2>${q}</h2>`)+`<div class="opts ${tf?"tf":""}">${o.map(([x],k)=>`<button class="opt"><b style="background:${tf?["#137a3a","#c62f1d"][k]:COL[k]}">${tf?`<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${mark[k]}</svg>`:"ABCD"[k]}</b>${PIC[x]?`<svg class="pic" viewBox="0 0 64 64" aria-hidden="true">${PIC[x]}</svg>`:""}<span>${x}</span></button>`).join("")}</div>`;
+ const bs=[...stage.querySelectorAll(".opt")];
+ bs.forEach((b,k)=>b.onclick=()=>{bs.forEach((x,j)=>{x.disabled=true;if(o[j][1])x.classList.add("ok","pop");else x.hidden=true});b.parentNode.classList.add("one");next(o[k][1],why)})}
+
+function fill([,i,ord]){
+ const [text,ans,why,swap,name]=FILL[i],got=Array(4).fill(null);let cur=0,first=true;const locked=new Set;
+ let n=0;stage.innerHTML=card("Chạm vào từ để điền vào chỗ trống",`${name?`<h2>${name}</h2>`:""}<div class="${name?"":"para"}">${text.replace(/_/g,()=>`<button class="slot" aria-label="Chỗ trống ${++n}"></button>`)}</div>`)+`<div class="pool"></div><button class="go" id="check">Kiểm tra</button>`;
+ const sl=[...stage.querySelectorAll(".slot")],pool=$(".pool");
+ const right=k=>got[k]==k||swap.some(p=>p.includes(k)&&p.includes(got[k]));
+ const draw=()=>{sl.forEach((b,k)=>{b.textContent=got[k]==null?"":ans[got[k]];b.className="slot"+(got[k]!=null?" full":"")+(k==cur?" cur":"")+(locked.has(k)?" ok":"")});
+  pool.innerHTML=ord.filter(w=>!got.includes(w)).map(w=>`<button data-w="${w}">${ans[w]}</button>`).join("");$("#check").disabled=got.includes(null)};
+ sl.forEach((b,k)=>b.onclick=()=>{if(locked.has(k))return;got[k]=null;cur=k;draw()});
+ pool.onclick=e=>{const w=e.target.dataset.w;if(w==null)return;if(cur<0||got[cur]!=null)cur=got.indexOf(null);got[cur]=+w;cur=got.indexOf(null);beep(440);draw()};
+ $("#check").onclick=()=>{const bad=[0,1,2,3].filter(k=>!right(k));[0,1,2,3].forEach(k=>right(k)&&locked.add(k));
+  if(!bad.length){draw();$("#check").remove();return next(first,first?why:"Bé đã sửa đúng hết rồi. "+why)}
+  first=false;face("oops");buzz();sl.forEach((b,k)=>b.classList.add(right(k)?"ok":"no"));bad.forEach(k=>sl[k].classList.add("shake"));$("#check").disabled=true;
+  const me=S;setTimeout(()=>{if(S!=me||!sl[0].isConnected)return;bad.forEach(k=>got[k]=null);cur=bad[0];face("nghe");draw()},900)};
+ draw()}
+
+let redraw=()=>{};
+function pair([,i]){
+ const [title,ps,extra]=PAIR[i],L=mix(ps.map((_,k)=>k)),Rr=mix([...ps.map((_,k)=>k),-1]),done=[];let a=null,b=null,miss=0;
+ stage.innerHTML=card("Chạm một ô bên trái, rồi chạm ô phù hợp bên phải",`<h2>${title}</h2>`)+`<div class="cols"><svg aria-hidden="true"></svg><div>${L.map(k=>`<button data-k="${k}">${ps[k][0]}</button>`).join("")}</div><div>${Rr.map(k=>`<button data-k="${k}">${k<0?extra:ps[k][1]}</button>`).join("")}</div></div>`;
+ const box=$(".cols"),[l,r]=box.querySelectorAll("div"),svg=box.querySelector("svg");
+ redraw=()=>{if(!box.isConnected)return;const o=box.getBoundingClientRect();svg.innerHTML=done.map(([x,y],k)=>{const p=x.getBoundingClientRect(),q=y.getBoundingClientRect(),x1=p.right-o.left,y1=p.top+p.height/2-o.top,x2=q.left-o.left,y2=q.top+q.height/2-o.top;return `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#ffe14a" stroke-width="7" stroke-linecap="round"/><circle cx="${x1}" cy="${y1}" r="8" fill="#fff"/><circle cx="${x2}" cy="${y2}" r="8" fill="#fff"/>`}).join("")};
+ const tap=(e,left)=>{const t=e.target.closest("button");if(!t||t.disabled)return;const old=left?a:b;old?.classList.remove("sel");t.classList.remove("shake");t.classList.add("sel");left?a=t:b=t;
+  if(!a||!b)return beep(440);
+  const x=a,y=b;a=b=null;x.classList.remove("sel");y.classList.remove("sel");
+  if(x.dataset.k==y.dataset.k){const c=["#ffe0d9","#d8e8ff","#ffd9ec","#e6ddff"][done.length];done.push([x,y]);for(const z of[x,y]){z.disabled=true;z.style.background=c;z.style.borderColor="#ffe14a"}redraw();face("happy");
+   if(done.length==ps.length)next(miss<2,miss?`Bé nối xong rồi, có ${miss} lần nối nhầm.`:"Nối đúng hết ngay lần đầu!");else beep(523,659)}
+  else{miss++;face("oops");buzz();void x.offsetWidth;x.classList.add("shake");y.classList.add("shake")}};
+ l.onclick=e=>tap(e,true);r.onclick=e=>tap(e,false)}
+addEventListener("resize",()=>redraw());document.fonts?.ready.then(()=>redraw());
+
+function end(){
+ const n=S.qs.length,p=S.pts/n,s=p>=.9?3:p>=.65?2:p>=.4?1:0,ty=G[S.g][5],ex=ty=="exam";
+ if(!S.retry&&s>(best[S.g]||0)){best[S.g]=s;try{localStorage.setItem("nghe-sao",JSON.stringify(best))}catch{}}
+ beep(523,659,784,1047);if(p>=.65)toss(60);
+ const bad=S.bad,line=([t,i])=>t=="mc"?`<p>${MC[i][0]}<b>${MC[i][1][0]}</b></p>`:t=="tf"?`<p>${TF[i][0]}<b>${TF[i][1]?"Đúng":"Sai"}. ${TF[i][2]}</b></p>`:t=="fill"?`<p>${FILL[i][4]||"Điền từ"}<b>${FILL[i][4]?FILL[i][2]:FILL[i][1].join(", ")}</b></p>`:`<p>Nối cột<b>${PAIR[i][0]}</b></p>`;
+ stage.innerHTML=`<div class="end"><svg class="big pop" aria-hidden="true"><use href="#happy"/></svg><h1>${ex&&!S.retry?`${S.pts} điểm`:p==1?"Hoàn hảo!":p>=.65?"Giỏi lắm!":"Cố lên nào!"}</h1>${stars(s)}<p>Bé làm đúng ${S.pts} trên ${n} ${ty=="fill"?"bài":ty=="pair"?"bảng":"câu"}.</p>
+ ${bad.length?`<button class="go" id="redo">Làm lại câu sai (${bad.length})</button>`:""}<button class="go ${bad.length?"alt":""}" id="again">Chơi lại từ đầu</button><button class="go alt" id="back">Chọn trò khác</button>
+ ${bad.length?`<div class="wrong"><h2>Câu cần nhớ</h2>${bad.map(line).join("")}</div>`:""}</div>`;
+ const g=S.g;$("#redo")&&($("#redo").onclick=()=>start(g,mix(bad)));$("#again").onclick=()=>start(g);$("#back").onclick=home}
+// ===== TỰ LUẬN =====
+// tlp: tiến độ từng câu {a: thuộc bài đọc, b: thuộc bài xem hình, d: điểm cao nhất, t: bài đang viết}
+const saveT=()=>{try{localStorage.setItem("nghe-tuluan",JSON.stringify(tlp))}catch{}};
+const pr=id=>tlp[id]??={};
+const setTop=(n,of)=>{$("#home").hidden=true;$("#play").hidden=false;$("#play").style.setProperty("--c","#0b6f86");$("#prog").style.width=of?n/of*100+"%":"0";$("#count").textContent=of?`${n}/${of}`:""};
+const mineT=()=>TULUAN.filter(x=>x.m==T.m);
+function list(){
+ hush();S=null;T.i=null;const qs=mineT(),ok=qs.filter(x=>pr(x.id).d>=8).length;setTop(ok,qs.length);
+ stage.innerHTML=`<div class="tl-list"><h1>Tự luận ${SUB[T.m]}</h1>${qs.map((x,i)=>{const p=pr(x.id);return `<button data-i="${i}"><span>${i+1}. ${x.q}</span><span class="pips" role="img" aria-label="${p.a?"Đã thuộc bài đọc":"Chưa thuộc bài đọc"}, ${p.b?"đã thuộc bài xem hình":"chưa thuộc bài xem hình"}, ${p.d!=null?"cao nhất "+p.d+" điểm":"chưa trả bài"}"><i class="${p.a?"on":""}">1</i><i class="${p.b?"on":""}">2</i><i class="${p.d>=8?"on":""}">${p.d!=null?p.d+"đ":3}</i></span></button>`}).join("")}</div>`;
+ stage.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{T.i=+b.dataset.i;T.tab=0;T.cv=0;essay()});scrollTo(0,0)}
+const scene=(bg,ls)=>`<svg viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" fill="${bg}"/>${ls.map(l=>typeof l=="string"?l:`<g transform="translate(${l[1]} ${l[2]}) scale(${l[3]/32})${l[4]?` rotate(${l[4]} 16 16)`:""}">${window.HINH?.[l[0]]||""}</g>`).join("")}</svg>`;
+const bold=t=>t.replace(/\*\*(.+?)\*\*/g,"<mark>$1</mark>");
+function essay(keep){
+ hush();S=null;const qs=mineT(),x=qs[T.i],p=pr(x.id);setTop(T.i+1,qs.length);
+ const body=`<div class="ans">${x.a.map(l=>`<p>${bold(l)}</p>`).join("")}</div>`;
+ const done=(k,t)=>`<button class="done" id="done" data-k="${k}" aria-pressed="${!!p[k]}">${t}</button>`;
+ const hear=`<button class="sound" id="hear">Đọc bé nghe</button>`;
+ const panes=[
+ ()=>`<div class="sheet">${body}<div class="tools">${hear}<button id="slow" aria-pressed="${!!T.slow}">Đọc chậm</button></div><p class="note" id="msg" role="status" hidden></p>${done("a","Bé đã thuộc bài này")}</div>`,
+ ()=>`<div class="sheet"><div class="pics">${x.y.map(([l,,,bg,ls])=>`<button class="pic1" data-l="${l}">${scene(bg,ls)}<span></span></button>`).join("")}</div><div class="tools" id="cv" role="group" aria-label="Che bài">${["Hiện hết","Che từ khóa","Che hết"].map((t,k)=>`<button data-c="${k}" aria-pressed="${T.cv==k}">${t}</button>`).join("")}</div><p class="note">Che bài rồi nhìn hình đoán ý. Chạm vào chỗ bị che để xem.</p><div style="margin-top:8px">${body}</div>${done("b","Bé nhìn hình là nhớ")}</div>`,
+ ()=>`<div class="sheet">${canHear()?`<button class="ear" id="mic">${EAR}<span>Bé đọc, app ghi chữ</span></button>`:""}<textarea id="bai" aria-label="Câu trả lời của bé" placeholder="${canHear()?"Bé đọc tới đâu, chữ hiện ra tới đó. Bé cũng có thể tự gõ.":"Bé viết câu trả lời ở đây, không nhìn bài nhé"}" autocomplete="off" spellcheck="false"></textarea><p class="note" id="msg" role="status">${canHear()?"Bấm nút hồng rồi đọc to, rõ. Đọc xong app chấm điểm ngay.":KEYMIC}</p><button class="go" id="grade">Chấm điểm</button><div class="tools"><button id="wipe">Xóa, làm lại</button></div></div><div id="kq"></div>`];
+ stage.innerHTML=card(`Câu ${T.i+1}`,`<h2>${x.q}</h2>`)+`<div class="steps" role="tablist">${[["Đọc bài",p.a?"Đã thuộc":"Chưa thuộc"],["Xem hình",p.b?"Đã thuộc":"Chưa thuộc"],["Trả bài",p.d!=null?"Cao nhất "+p.d+"đ":"Chưa chấm"]].map(([t,d],k)=>`<button role="tab" data-t="${k}" aria-selected="${T.tab==k}">${t}<small>${d}</small></button>`).join("")}</div>${panes[T.tab]()}<div class="nav"><button id="prev" ${T.i?"":"disabled"}>Câu trước</button><button id="nxt">${T.i+1<qs.length?"Câu sau":"Về danh sách"}</button></div>`;
+ stage.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{T.tab=+b.dataset.t;essay(true)});
+ $("#prev").onclick=()=>{T.i--;T.tab=0;T.cv=0;essay()};
+ $("#nxt").onclick=()=>{if(T.i+1<qs.length){T.i++;T.tab=0;T.cv=0;essay()}else list()};
+ const dn=$("#done");if(dn)dn.onclick=()=>{const k=dn.dataset.k;p[k]=!p[k];saveT();dn.setAttribute("aria-pressed",p[k]);stage.querySelector(`[data-t="${T.tab}"] small`).textContent=p[k]?"Đã thuộc":"Chưa thuộc";if(p[k]){face("happy");beep(523,659,784);toss()}};
+ if(T.tab==0)readPane(x);if(T.tab==1)coverPane();if(T.tab==2)writePane(x,p);
+ if(!keep)scrollTo(0,0)}
+
+// Che và mở bài
+function coverPane(){
+ const ps=[...stage.querySelectorAll(".ans p")],ms=[...stage.querySelectorAll(".ans mark")],pic=[...stage.querySelectorAll(".pic1")];
+ const set=(e,h)=>{e.classList.toggle("hide",h);if(e.matches(".pic1"))e.lastChild.textContent=h?"Chạm để xem":e.dataset.l;else if(h){e.tabIndex=0;e.setAttribute("role","button");e.setAttribute("aria-label","Đang che, chạm để xem")}else{e.removeAttribute("tabindex");e.removeAttribute("role");e.removeAttribute("aria-label")}};
+ const draw=()=>{ps.forEach(e=>set(e,T.cv==2));ms.forEach(e=>set(e,T.cv==1));pic.forEach(e=>set(e,T.cv>0));stage.querySelectorAll("#cv button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c==T.cv))};
+ $("#cv").onclick=e=>{const c=e.target.dataset.c;if(c!=null){T.cv=+c;draw()}};
+ const flip=e=>{const el=T.cv==2?e.target.closest(".ans p"):T.cv==1?e.target.closest(".ans mark"):null;if(el){set(el,!el.classList.contains("hide"));return true}};
+ stage.querySelector(".ans").onclick=flip;
+ stage.querySelector(".ans").onkeydown=e=>{if((e.key=="Enter"||e.key==" ")&&flip(e))e.preventDefault()};
+ pic.forEach(b=>b.onclick=()=>{if(T.cv)set(b,!b.classList.contains("hide"))});
+ draw()}
+
+// Đọc bé nghe: ưu tiên giọng Việt có sẵn trong máy, không có thì dùng giọng của Claude
+let tts=null,mic=null,talk=0;
+// Nghe bé đọc: dùng bộ nghe của Claude (mic), nếu không có tiếng Việt thì dùng bộ nghe của trình duyệt (SR)
+let SR=window.SpeechRecognition||window.webkitSpeechRecognition||null,rec=null,ear=null;
+const canHear=()=>!!(mic||SR);
+const EAR='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="13" rx="4" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round"/></svg>';
+const KEYMIC="Bé chạm vào ô chữ, bấm hình micro trên bàn phím rồi đọc, chữ sẽ tự hiện ra. Bé cũng có thể gõ.";
+const put=(t,fin)=>{if(!ear)return;const j=ear.base+(ear.base&&t&&!/\s$/.test(ear.base)&&!/^\s/.test(t)?" ":"")+t;ear.ta.value=j.trimStart();ear.ta.scrollTop=1e6;if(fin){ear.base=j.trimStart();ear.save()}};
+const earEnd=ok=>{const e=ear;if(!e)return;ear=null;rec=null;e.save();e.ui(false);if(ok&&e.ta.isConnected&&e.ta.value.trim())e.grade()};
+const unhear=()=>{const r=rec;if(ear){ear.save();ear=null}rec=null;try{r?.abort()}catch{}try{if(mic?.active())mic.stop().catch(()=>{})}catch{}};
+// bộ nghe của trình duyệt: tự nghe tiếp khi bé ngừng một chút, tới lúc bé bấm Đọc xong
+function listenSR(fail){
+ let quick=0,t0=0;const me=ear;me.stop=()=>{me.end=true;try{rec?.stop()}catch{}};
+ const run=()=>{const q=new SR;rec=q;q.lang="vi-VN";q.continuous=true;q.interimResults=true;t0=Date.now();let bad="",seen=0;
+  q.onresult=e=>{if(ear!=me)return;let live="";for(let k=seen;k<e.results.length;k++){const x=e.results[k];if(x.isFinal){put(x[0].transcript,true);seen=k+1}else live+=x[0].transcript}if(live)put(live,false)};
+  q.onerror=e=>{bad=e.error};
+  q.onend=()=>{if(ear!=me)return;if(me.end)return earEnd(true);
+   if(bad&&bad!="no-speech"&&bad!="aborted"){earEnd(false);return fail(bad)}
+   me.base=me.ta.value;quick=Date.now()-t0<800?quick+1:0;if(quick>3){earEnd(false);return fail("busy")}run()};
+  try{q.start()}catch{earEnd(false);fail("busy")}};
+ run()}
+const synth=window.speechSynthesis;synth?.getVoices();
+const hush=()=>{talk++;try{synth?.cancel()}catch{}try{tts?.stop()?.catch?.(()=>{})}catch{}unhear()};
+function readPane(x){
+ const btn=$("#hear"),ps=[...stage.querySelectorAll(".ans p")],lines=x.a.map(l=>l.replace(/\*\*/g,"").replace(/…/g,"").replace(/\(3147 m\)/,", 3147 mét,").replace(/ cm/g," xăng ti mét"));
+ let on=false;const mark=k=>ps.forEach((e,j)=>e.classList.toggle("say",j==k));
+ const msg=t=>{const m=$("#msg");if(m&&btn.isConnected){m.hidden=!t;m.textContent=t}};
+ const off=()=>{on=false;if(btn.isConnected){btn.textContent="Đọc bé nghe";mark(-1)}};
+ const fail=()=>{off();msg("Máy này chưa có giọng đọc tiếng Việt. Người lớn đọc giúp bé, hoặc mở app trên điện thoại nhé.")};
+ const go=()=>{hush();const me=++talk;on=true;btn.textContent="Dừng đọc";msg("");
+  const vs=synth?.getVoices()||[],vi=vs.find(v=>/^vi/i.test(v.lang));
+  if(vi||(synth&&!tts&&!vs.length)){let heard=false;
+   const say=k=>{if(me!=talk)return;if(k>=lines.length)return off();const u=new SpeechSynthesisUtterance(lines[k]);u.lang="vi-VN";if(vi)u.voice=vi;u.rate=T.slow?.65:.9;u.onstart=()=>{if(me==talk){heard=true;mark(k)}};u.onend=()=>say(k+1);u.onerror=()=>{if(me==talk)fail()};window.__u=u;synth.speak(u)};
+   say(0);setTimeout(()=>{if(me==talk&&on&&!heard){hush();fail()}},5000)}
+  else if(tts){let un;try{un=tts.onLine(({line})=>{if(me==talk)mark(line)})}catch{}
+   tts.speak(lines.map(text=>({text})),{rate:T.slow?.75:1}).then(()=>{if(me==talk)off()},e=>{if(me!=talk)return;off();if(e?.code=="rate_limited"||e?.code=="busy")msg("Giọng đọc đang bận, bé thử lại sau một chút nhé.");else if(!/stopped/.test(e?.code||""))fail()}).finally(()=>{try{un?.()}catch{}})}
+  else fail()};
+ btn.onclick=()=>{if(on){hush();off()}else go()};
+ $("#slow").onclick=e=>{T.slow=!T.slow;e.currentTarget.setAttribute("aria-pressed",T.slow);if(on)go()}}
+
+// Trả bài và chấm điểm theo ý chính
+const words=t=>t.toLowerCase().normalize("NFD").replace(/[^\p{L}\p{M}\d]+/gu," ").trim().split(" ").map(w=>{const tone=w.match(/[\u0300\u0301\u0303\u0309\u0323]/g)||[];return w.replace(/[\u0300\u0301\u0303\u0309\u0323]/g,"")+tone.join("")});
+const bare=w=>w.replace(/\p{M}/gu,"").replace(/đ/g,"d");
+// chữ gõ không dấu vẫn được tính
+const has=(ws,key)=>{const k=words(key);return ws.some((_,i)=>k.every((q,j)=>{const w=ws[i+j];return w!=null&&(w==q||(w==bare(w)&&w==bare(q)))}))};
+function gradeIt(x,t){
+ const ws=words(t),got=x.y.map(([,alts])=>alts.split("|").some(a=>a.split("&").every(k=>has(ws,k))));
+ return {got,d:Math.min(10,Math.round(got.filter(Boolean).length/(x.can||x.y.length)*10))}}
+function writePane(x,p){
+ const ta=$("#bai"),kq=$("#kq"),m0t=$("#msg").textContent;ta.value=p.t||"";
+ ta.oninput=()=>{p.t=ta.value;saveT()};
+ const msg=t=>{const m=$("#msg");if(m&&ta.isConnected)m.textContent=t};
+ $("#wipe").onclick=()=>{unhear();ta.value="";ui(false);p.t="";saveT();kq.innerHTML="";face("nghe")};
+ const b=$("#mic");
+ const ui=on=>{if(!b||!b.isConnected)return;b.classList.toggle("on",on);ta.classList.toggle("on",on);ta.readOnly=on;b.lastChild.textContent=on?"Đọc xong, chấm điểm":ta.value.trim()?"Bé đọc tiếp":"Bé đọc, app ghi chữ";msg(on?"Đang nghe, bé đọc to và rõ nhé.":m0t)};
+ const typeIt=t=>{if(b)b.hidden=true;msg(t+" "+KEYMIC)};
+ const viaSR=()=>{ear={ta,base:ta.value,save:()=>{p.t=ta.value;saveT()},ui,grade};ui(true);listenSR(e=>{
+   if(e=="not-allowed"||e=="service-not-allowed"){SR=null;typeIt("App chưa được dùng micro ở đây.")}
+   else if(e=="audio-capture")typeIt("Máy không tìm thấy micro.");
+   else if(e=="language-not-supported"){SR=null;typeIt("Máy này chưa nghe được tiếng Việt.")}
+   else msg(e=="network"?"Mạng đang yếu, bé bấm đọc lại nhé.":"Micro đang bận, bé bấm đọc lại nhé.")})};
+ if(b)b.onclick=()=>{
+  if(ear){if(ear.stop)ear.stop();else mic?.stop().catch(()=>{});return}
+  try{synth?.cancel()}catch{}kq.innerHTML="";face("nghe");
+  if(!mic)return viaSR();
+  ear={ta,base:ta.value,save:()=>{p.t=ta.value;saveT()},ui,grade};ui(true);
+  mic.start({language:"vi"}).catch(e=>{earEnd(false);const c=e?.code;if(c=="stopped"||!ta.isConnected)return;
+   if(c=="unavailable"){mic=null;return SR?viaSR():typeIt("Máy này chưa nghe được tiếng Việt.")}
+   if(c=="not_granted")return typeIt("Micro đang bị tắt cho app này.");
+   msg(c=="dismissed"?"Bé bấm nút hồng lần nữa rồi chọn cho phép dùng micro nhé.":"Micro đang bận, bé bấm đọc lại nhé.")})};
+ $("#grade").onclick=()=>{if(ear){b.click();return}grade()};
+ function grade(){
+  if(!ta.isConnected)return;
+  if(!ta.value.trim()){msg("Bé đọc hoặc gõ câu trả lời trước đã nhé.");ta.focus();return}
+  msg(m0t);const {got,d}=gradeIt(x,ta.value);p.t=ta.value;if(!(p.d>=d))p.d=d;saveT();
+  stage.querySelector('[data-t="2"] small').textContent="Cao nhất "+p.d+"đ";
+  const full=d>=10;
+  kq.innerHTML=`<div class="sheet mark" style="margin-top:14px" role="status"><b class="big" style="color:${d>=8?"var(--ok)":d>=5?"#9a5b00":"var(--no)"}">${d} điểm</b><p>${full?"Tuyệt vời, bé nhớ đủ ý!":d>=8?"Giỏi lắm!":d>=5?"Khá rồi, thêm vài ý nữa thôi.":"Bé xem lại bài rồi thử lần nữa nhé."}</p><ul>${x.y.map(([l],k)=>`<li class="${got[k]?"y":"n"}"><small>${got[k]?"Đã có ý":full?"Có thể thêm":"Còn thiếu ý"}</small>${l}</li>`).join("")}</ul><p class="note">App chấm theo ý chính, chưa chấm chính tả và cách viết câu.</p><button class="go" id="re">Xem lại bài mẫu</button></div>`;
+  $("#re").onclick=()=>{T.tab=0;essay()};
+  if(d>=8){face("happy");beep(523,659,784);toss()}else{face("oops");buzz()}
+  if(b&&!b.hidden)b.lastChild.textContent="Bé đọc tiếp";
+  kq.scrollIntoView({block:"start",behavior:"smooth"})}}
+// Nối giọng đọc và micro khi nơi mở app có hỗ trợ
+window.claude?.use?.("tts").then(t=>{tts=t},()=>{});
+window.claude?.use?.("dictation").then(d=>{if(!d)return;mic=d;
+ d.onFinal(({text})=>put(text,true));
+ d.onPartial(({text})=>put(text||"",false));
+ d.onState(({state,reason})=>{if(state=="idle"&&!rec)earEnd(reason=="stopped"||reason=="viewer_stopped")});
+ if(T?.i!=null&&T.tab==2&&!$("#mic"))essay(true)},()=>{});
+
+$("#exit").onclick=()=>T&&T.i!=null?list():home();
+const h=window.claude?.hot;h?.snapshot?.(()=>({S,T}));
+const boot=d=>{home();if(G[d?.S?.g]&&d.S.qs){S=d.S;sub=G[S.g][4];show()}else if(d?.T&&SUB[d.T.m]){T=d.T;sub=T.m;T.i!=null&&mineT()[T.i]?essay():list()}};
+h?.ready?h.ready(boot):boot(h?.data);
+}
+</script></body></html>

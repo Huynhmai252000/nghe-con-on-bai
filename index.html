@@ -2,7 +2,7 @@
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nghé con ôn bài</title>
-<meta name="claude:search" content="Trò chơi ôn tập cuối học kì I lớp 4 gồm hai môn: Lịch sử và Địa lí, Khoa học. Bé chọn đáp án A, B, C, đúng sai, điền từ, sơ đồ, nối cột, thi thử 10 câu; học 16 câu tự luận qua ba bước: đọc bài có từ khóa tô đậm và nghe đọc, xem hình rồi che bài, trả bài bằng gõ hoặc nói để chấm điểm. Nhiều màu, có chú nghé đội nón lá. Còn gọi là quiz, flashcard lớp 4.">
+<meta name="claude:search" content="Trò chơi ôn tập cuối học kì I lớp 4 gồm bốn môn: Lịch sử và Địa lí, Khoa học, Công nghệ, Tin học. Bé chọn đáp án A, B, C, đúng sai, điền từ, sơ đồ, nối cột, thi thử 10 câu; học 26 câu tự luận qua ba bước: đọc bài có từ khóa tô đậm và nghe đọc, xem hình rồi che bài, trả bài bằng gõ hoặc nói để chấm điểm. Nhiều màu, có chú nghé đội nón lá. Còn gọi là quiz, flashcard lớp 4.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap">
 <style>
 :root{color-scheme:light;--sky:#5fd0ee;--sun:#ffd130;--ink:#24304f;--red:#e8452f;--blue:#1c62c9;--pink:#e23a86;--leaf:#177a3c;--ok:#137a3a;--no:#c62f1d}
@@ -51,7 +51,7 @@ h1,h2,p{margin:0}h1{font-size:34px;line-height:1.1;font-weight:800}
 .menu small{font-size:14px;font-weight:600}
 .menu svg.ic{width:46px;height:46px}
 .stars{display:flex;gap:3px;color:rgba(0,0,0,.28);margin-top:4px}.stars svg{width:22px;height:22px}.stars .on{color:#ffe14a}
-#exam,#kexam,#tuluan{grid-column:1/-1;background:var(--ink)}
+#exam,#kexam,#cexam,#texam,#tuluan,#kthuc{grid-column:1/-1;background:var(--ink)}
 .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:10px 0 14px}
 .tabs button{background:#fff;border-radius:18px;font-size:21px;font-weight:800;line-height:1.1;padding:9px 6px;border:4px solid #fff}
 .tabs small{display:block;font-size:14px;font-weight:600;margin-top:2px}
@@ -94,6 +94,7 @@ h1,h2,p{margin:0}h1{font-size:34px;line-height:1.1;font-weight:800}
 .opt{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border-radius:18px;padding:9px 12px;font-size:18px;line-height:1.25;box-shadow:0 5px 0 rgba(0,0,0,.25);min-height:58px}
 .opt b{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:21px}
 .opt.ok{background:#c9f5d3;outline:4px solid var(--ok)}
+.dan{display:block;font-size:17px;font-weight:600;color:#4a5679}
 .tf{grid-template-columns:repeat(2,minmax(0,1fr))}.tf .opt{flex-direction:column;justify-content:center;font-size:26px;font-weight:800;padding:16px 8px;min-height:130px}
 .tf .opt b{width:56px;height:56px}
 #fb{margin-top:16px;border-radius:22px;padding:14px 16px;background:#fff}
@@ -172,8 +173,9 @@ textarea:focus{outline:0;border-color:var(--ink)}
 </div>
 </main>
 
-<script src="hinh.js"></script>
-<script src="tu-luan.js"></script>
+<script src="hinh.js?v=2"></script>
+<script src="kien-thuc.js?v=2"></script>
+<script src="tu-luan.js?v=2"></script>
 <script>
 {
 // ===== NỘI DUNG: sửa câu hỏi ở đây. Trong MC, đáp án đầu tiên là đáp án đúng; mỗi lần chơi app lấy thêm 2 trong 3 đáp án sai =====
@@ -280,6 +282,48 @@ PAIR.push(
 ["Điều kiện sống của động vật",[["Thiếu thức ăn, nước uống","Động vật gầy yếu, chậm lớn, lâu ngày có thể bị chết"],["Thiếu không khí (khí ô-xi)","Động vật bị chết rất nhanh"],["Nhiệt độ môi trường quá thấp","Động vật tìm cách trú ẩn (gấu ngủ đông), nhiều con có thể bị chết rét"],["Thiếu ánh sáng","Động vật khó quan sát, khó di chuyển và tìm kiếm thức ăn"]],"Động vật lớn nhanh, khỏe mạnh"],
 ["Sự chuyển thể của nước",[["Thể rắn → Thể lỏng","Nóng chảy"],["Thể lỏng → Thể khí","Bay hơi"],["Thể khí → Thể lỏng","Ngưng tụ"],["Thể lỏng → Thể rắn","Đông đặc"]],"Sủi bọt khí"],
 ["Chăm sóc cây trồng, vật nuôi",[["Tưới nước cho cây","Cung cấp nước cho cây sống và phát triển"],["Bón phân cho cây","Cung cấp chất khoáng cho cây"],["Che chắn, sưởi ấm chuồng trại khi trời rét","Giúp vật nuôi đủ ấm, không bị chết rét"],["Dọn vệ sinh chuồng trại thường xuyên","Giữ môi trường sạch, phòng bệnh cho vật nuôi"]],"Làm cây trồng, vật nuôi lớn chậm hơn"]);
+// ===== MÔN CÔNG NGHỆ, TIN HỌC: câu hỏi và đáp án chép đúng đề cương, đáp án đúng để đầu tiên =====
+const N1=[MC.length,TF.length,FILL.length,PAIR.length];
+MC.push(
+// Công nghệ: 6 câu (câu 1a đến 1g)
+["Loài hoa nào sống dưới nước, thường trồng ở đầm, ao, hồ và nở vào mùa hè?",["Hoa sen.","Hoa đào.","Hoa mai.","Hoa hồng."],"Hoa sen có lá to tròn, hoa màu hồng hoặc trắng."],
+["Đặc điểm nhận biết nào sau đây đúng với cây hoa hồng?",["Lá màu xanh, mép lá hình răng cưa, thân có gai.","Sống dưới nước, nở vào mùa hè.","Chỉ nở duy nhất vào mùa xuân ở miền Nam.","Không có hoa, chỉ có thân mọng nước."],"Hoa hồng còn có nhiều màu sắc và có hương thơm."],
+["Cây hoa đào được trồng phổ biến ở vùng nào và thường nở vào mùa nào?",["Miền Bắc, nở vào mùa xuân.","Miền Nam, nở vào mùa hè.","Miền Trung, nở vào mùa thu.","Miền Bắc, nở vào mùa đông."],"Hoa đào nở vào dịp Tết Nguyên đán ở miền Bắc."],
+["Loài hoa nào phổ biến ở miền Nam, thường có màu vàng hoặc trắng, nở mùa xuân?",["Hoa mai.","Hoa đào.","Hoa sen.","Hoa hồng."],"Mẹo nhớ: miền Bắc hoa đào, miền Nam hoa mai."],
+["Khi cho giá thể vào chậu để gieo hạt, ta nên đổ giá thể cách miệng chậu khoảng bao nhiêu?",["Từ 2 cm đến 5 cm.","Sát bằng miệng chậu.","Từ 10 cm đến 15 cm.","Chỉ cần đổ một lớp mỏng 0,5 cm."],"Đây là bước 2 khi gieo hạt trong chậu."],
+["Loại cây nào sau đây thường được trồng trong nhà để hấp thụ khí độc, làm sạch không khí?",["Cây lưỡi hổ, lan ý.","Cây lúa.","Cây bàng.","Cây phượng vĩ."],"Nha đam, trầu bà cũng giúp làm sạch không khí."],
+// Tin học: 20 câu, đúng thứ tự đề cương
+["Thiết bị nào sau đây là phần cứng máy tính?",["Bàn phím.","Phần mềm trình chiếu.","Trò chơi máy tính.","Ứng dụng xem video."],"Phần cứng là bộ phận nhận ra được qua hình dạng."],
+["Phát biểu nào sau đây là đúng về mối quan hệ giữa phần cứng và phần mềm?",["Cả phần cứng và phần mềm đều cần thiết để máy tính hoạt động.","Phần cứng có thể làm việc độc lập, không cần phần mềm.","Phần mềm có thể tự làm mọi việc, không cần phần cứng.","Máy tính chỉ cần màn hình và bàn phím để hoạt động."],"Phần mềm được lưu trữ trong phần cứng và điều khiển phần cứng hoạt động."],
+["Máy tính cần có những thành phần nào để hoạt động?",["Cả phần cứng và phần mềm.","Chỉ cần phần cứng.","Chỉ cần phần mềm.","Chỉ cần loa và chuột."],"Thiếu một trong hai thì máy tính không làm việc được."],
+["Hành động nào sau đây KHÔNG an toàn khi sử dụng máy tính?",["Đặt cốc nước gần bàn phím.","Tắt máy tính đúng cách (Start → Power → Shut down).","Sử dụng máy tính nhẹ nhàng.","Giữ tay khô ráo khi sử dụng máy tính."],"Nước đổ vào bàn phím có thể làm hỏng máy và gây điện giật."],
+["Gõ bàn phím đúng cách giúp em có lợi ích gì?",["Tiết kiệm thời gian và bảo vệ sức khỏe.","Làm máy tính hoạt động không cần điện.","Giúp gõ bàn phím chậm hơn.","Không mang lại lợi ích gì."],"Gõ đúng cách thì nhanh hơn, đỡ mỏi mắt, mỏi cổ."],
+["Sau khi gõ xong một phím trên hàng phím số, em đặt ngón tay như thế nào?",["Di chuyển ngón tay về vị trí xuất phát trên hàng phím cơ sở.","Giữ nguyên ngón tay trên hàng phím số.","Di chuyển ngón tay về hàng phím trên.","Nhấc hai tay lên khỏi bàn phím."],"Gõ xong phím nào cũng đưa ngón tay về hàng phím cơ sở."],
+["Luyện tập thường xuyên và gõ bàn phím đúng cách sẽ giúp em:",["Gõ nhanh, chính xác và không cần nhìn bàn phím.","Giữ bàn phím sạch sẽ và không cần nhìn bàn phím.","Gõ nhanh, chính xác và giữ bàn phím sạch sẽ.","Không cần phải dùng đến chuột máy tính."],"Gõ đúng cách không làm bàn phím sạch hơn."],
+["Trên trang web thường có các loại thông tin nào?",["Văn bản, hình ảnh, âm thanh, video và siêu liên kết.","Chỉ có thông tin là văn bản và hình ảnh.","Chỉ có thông tin là hình ảnh và âm thanh.","Chỉ có thông tin là video."],"Đủ 5 loại: văn bản, hình ảnh, âm thanh, video, siêu liên kết."],
+["Khi di chuyển con trỏ chuột đến vị trí chứa siêu liên kết trên trang web, con trỏ chuột thường có hình gì?",["Hình bàn tay.","Hình mũi tên.","Hình dấu cộng (+).","Hình chữ I."],"Thấy hình bàn tay là chỗ đó có siêu liên kết."],
+["Trang web nào sau đây có chức năng chính là tìm kiếm thông tin trên Internet?",["https://google.com","https://vietnamnet.vn","https://www.24h.com.vn","https://shopee.vn"],"Google là máy tìm kiếm. Hai trang kia là trang tin tức, còn Shopee để mua sắm."],
+['Nếu muốn tìm kiếm thông tin về "Bảo tàng Dân tộc học Việt Nam" thì từ khoá nào phù hợp nhất?',["Bảo tàng Dân tộc học Việt Nam.","Bảo tàng.","Bảo tàng Việt Nam.","Các dân tộc ở Việt Nam."],"Từ khóa càng cụ thể thì càng dễ tìm đúng."],
+["Lệnh nào sau đây dùng để xóa tệp hoặc thư mục?",["Delete","New Folder","Open","Rename"],"Delete là xóa, New Folder là tạo thư mục mới, Rename là đổi tên."],
+["Khi muốn tệp hoặc thư mục tồn tại ở CẢ thư mục cũ và thư mục mới, em sử dụng thao tác nào?",["Sao chép (Copy).","Di chuyển (Move to / Cut).","Xóa (Delete).","Đổi tên (Rename)."],"Sao chép thì còn ở cả hai nơi, di chuyển thì chỉ còn ở nơi mới."],
+["Lệnh nào dùng để đổi tên tệp hoặc thư mục?",["Rename","Copy","Paste","Delete"],"Rename là đổi tên, Copy là sao chép, Paste là dán."],
+["Phần mềm không miễn phí là phần mềm như thế nào?",["Phần mềm cần trả phí để được sử dụng theo quy định.","Phần mềm chỉ dùng để chơi trò chơi.","Phần mềm không có chức năng.","Phần mềm được phép sử dụng mà không phải trả phí."],"Ví dụ: PowerPoint, Word là phần mềm không miễn phí."],
+["Khi muốn sử dụng phần mềm có bản quyền, em cần làm gì?",["Xin phép tác giả và mua bản quyền phần mềm.","Tự ý sao chép phần mềm.","Tải phần mềm từ bất cứ trang web nào.","Sao chép phần mềm của bạn bè."],"Chỉ sử dụng phần mềm khi đã được tác giả cho phép."],
+["Trong các phần mềm sau, phần mềm nào là phần mềm KHÔNG miễn phí?",["Microsoft PowerPoint","Unikey","Kiran's Typing Tutor","Kids Games Learning Science"],"PowerPoint và Word là phần mềm cần trả phí."],
+["Để định dạng kiểu chữ IN ĐẬM cho văn bản trên trang chiếu, em chọn nút lệnh nào trong nhóm lệnh Font?",["Nút lệnh B","Nút lệnh I","Nút lệnh U","Nút lệnh 14"],"B là chữ đậm, I là chữ nghiêng, U là chữ gạch chân."],
+["Để định dạng kiểu chữ GẠCH CHÂN cho văn bản trên trang chiếu, em chọn nút lệnh nào?",["Nút lệnh U","Nút lệnh B","Nút lệnh I","Nút lệnh A"],"U là chữ gạch chân, còn nút A dùng để đổi màu chữ."],
+["Để tạo gạch đầu dòng (Bullets) cho văn bản trên trang chiếu, em sử dụng công cụ trong nhóm lệnh nào của dải lệnh Home?",["Paragraph","Clipboard","Font","Slides"],"Nút lệnh Bullets nằm trong nhóm lệnh Paragraph."]);
+// Công nghệ câu 5: 4 nhận định
+const C5="<small class=\"dan\">Khi chăm sóc hoa, cây cảnh trong chậu:</small>";
+TF.push(
+[C5+"Đặt mọi loại cây cảnh ngoài trời nắng gắt suốt cả ngày.",0,"Mỗi loại cây có nhu cầu ánh sáng khác nhau: cây ưa sáng, cây ưa bóng."],
+[C5+"Thiếu ánh sáng, cây sẽ yếu, vươn dài, dễ đổ, thân lá nhạt màu.",1,"Khi đó cần chuyển cây ra nơi có đủ ánh sáng tự nhiên."],
+[C5+"Tưới nước nhẹ, đều, đủ ẩm toàn bộ phần giá thể theo định kì.",1,"Tưới như vậy cây đủ nước mà không bị úng."],
+[C5+"Tưới thật nhiều nước ngập đầy miệng chậu mỗi ngày.",0,"Tưới quá nhiều gây ngập úng, thối rễ."]);
+FILL.push(
+["a) Dưới đáy chậu trồng hoa, cây cảnh thường có _ để nước thừa thoát ra ngoài.<br>b) Xơ dừa, trấu hun, mùn cưa, than bùn là những loại _ dùng để trồng cây trong chậu.<br>c) Sau khi gieo hạt và lấp kín hạt, ta tưới nhẹ nước dạng _ lên bề mặt giá thể.<br>d) Cây cảnh bị thiếu ánh sáng lâu ngày sẽ yếu, vươn dài, dễ đổ, thân lá _ .",["lỗ thoát nước","giá thể","phun sương","nhạt màu"],"Bé nhớ 4 từ: lỗ thoát nước, giá thể, phun sương, nhạt màu.",[]],
+['<div class="para">a) Bước _ : Gieo hạt giống đã được xử lí vào chậu và lấp kín hạt.<br>b) Bước _ : Chuẩn bị vật liệu, vật dụng và dụng cụ gieo hạt.<br>c) Bước _ : Tưới nhẹ nước dạng phun sương lên bề mặt giá thể.<br>d) Bước _ : Cho giá thể vào chậu cách miệng chậu từ 2 cm đến 5 cm.</div>',["3","1","4","2"],"Thứ tự: Chuẩn bị, cho giá thể vào chậu, gieo hạt và lấp kín, tưới phun sương.",[],"Điền số (1, 2, 3, 4) vào chỗ chấm sao cho đúng thứ tự các bước gieo hạt hoa, cây cảnh trong chậu:"]);
+PAIR.push(["Hãy nối nội dung ở cột A với lợi ích phù hợp của hoa, cây cảnh ở cột B:",[["Cây lưỡi hổ, nha đam, lan ý","Hấp thụ khí có mùi hôi và khí độc, làm sạch không khí."],["Tặng hoa dịp sinh nhật, 20-11","Thể hiện tình cảm yêu thương, sự quan tâm và biết ơn."],["Đặt chậu hoa nhỏ trên bàn học, ban công","Trang trí, làm đẹp không gian sống và học tập."]]]);
 // Hình vẽ cho đáp án
 const PIC={
 "Trống":'<path d="M10 24V46Q32 60 54 46V24Z" fill="#e8452f"/><path d="M10 26L19 50L27 32L36 52L45 32L54 46" fill="none" stroke="#ffd130" stroke-width="3"/><ellipse cx="32" cy="24" rx="22" ry="8" fill="#fff2cf" stroke="#24304f" stroke-width="2"/><path d="M20 22L6 6M42 22L58 6" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/>',
@@ -298,9 +342,13 @@ const ic=p=>`<svg class="ic" viewBox="0 0 48 48" aria-hidden="true">${p}</svg>`;
 const IC={mc:ic('<circle cx="14" cy="14" r="11" fill="#ffd130"/><circle cx="35" cy="14" r="9" fill="#fff"/><circle cx="14" cy="36" r="9" fill="#fff"/><circle cx="35" cy="36" r="9" fill="#fff"/><path d="M9 14l4 4 7-8" fill="none" stroke="#24304f" stroke-width="4" stroke-linecap="round"/>'),tf:ic('<rect x="2" y="8" width="21" height="32" rx="7" fill="#fff"/><rect x="25" y="8" width="21" height="32" rx="7" fill="#ffd130"/><path d="M7 24l4 5 7-9M30 19l11 11M41 19L30 30" fill="none" stroke="#24304f" stroke-width="4" stroke-linecap="round"/>'),fill:ic('<path d="M4 38H44" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="7 9"/><path d="M12 28L32 6L41 14L21 35L10 37Z" fill="#ffd130"/><path d="M12 28L21 35L10 37Z" fill="#fff"/>'),pair:ic('<path d="M11 11L37 36M11 36L37 11" stroke="#fff" stroke-width="5"/><circle cx="10" cy="11" r="8" fill="#ffd130"/><circle cx="10" cy="37" r="8" fill="#fff"/><circle cx="38" cy="11" r="8" fill="#fff"/><circle cx="38" cy="37" r="8" fill="#ffd130"/>'),
 drop:ic('<path d="M24 3Q42 24 40 32A16 14 0 0 1 8 32Q6 24 24 3Z" fill="#fff"/><path d="M15 31Q16 39 24 40" fill="none" stroke="#5fd0ee" stroke-width="4" stroke-linecap="round"/>'),
 sun:ic('<path d="M24 2V46M2 24H46M8 8L40 40M40 8L8 40" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="24" r="13" fill="#ffd130"/>'),
+may:ic('<rect x="4" y="6" width="40" height="28" rx="4" fill="#fff"/><path d="M9 11H39V29H9Z" fill="#5fd0ee"/><path d="M20 34H28V40H36V44H12V40H20Z" fill="#ffd130"/>'),
+tep:ic('<path d="M4 10H19L24 16H44V42H4Z" fill="#ffd130"/><path d="M4 22H44V42H4Z" fill="#fff"/>'),
+sach:ic('<path d="M3 9Q14 5 24 11V43Q14 37 3 41Z" fill="#fff"/><path d="M45 9Q34 5 24 11V43Q34 37 45 41Z" fill="#ffd130"/>'),
 pen:ic('<path d="M8 4H40V44H8Z" fill="#fff"/><path d="M14 13H34M14 21H34M14 29H25" stroke="#8fb9c6" stroke-width="3"/><path d="M24 40L41 18L47 23L31 44L23 46Z" fill="#ffd130" stroke="#24304f" stroke-width="2"/>'),
 leaf:ic('<path d="M6 42Q0 8 44 4Q46 44 12 38Z" fill="#c5e34d"/><path d="M5 45Q16 24 34 14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>')};
-const SUB={sd:"Sử Địa",kh:"Khoa học"};
+const SUB={sd:"Sử Địa",kh:"Khoa học",cn:"Công nghệ",th:"Tin học"};
+const [m3,t3,f3,p3]=N1,m4=m3+6,m5=m4+9;
 const [m0,t0,f0,p0]=N0,m1=m0+10,m2=m0+21,INK="#24304f",EX="10 câu ngẫu nhiên, chấm điểm 10";
 // mã trò: [tên, mô tả, màu, hình, môn, loại, từ câu, đến trước câu]
 const G={
@@ -311,11 +359,21 @@ pair:["Nối cột","2 bảng","#177a3c",IC.pair,"sd","pair",0,p0],
 exam:["Thi thử",EX,INK,"","sd","exam"],
 k1:["Chất","Chọn ABC, 10 câu","#0b6f86",IC.drop,"kh","mc",m0,m1],
 k2:["Năng lượng","Chọn ABC, 11 câu","#b84a08",IC.sun,"kh","mc",m1,m2],
-k3:["Thực vật, động vật","Chọn ABC, 9 câu","#177a3c",IC.leaf,"kh","mc",m2,MC.length],
-ktf:["Đúng hay sai",TF.length-t0+" câu","#1c62c9",IC.tf,"kh","tf",t0,TF.length],
-kfill:["Điền từ, sơ đồ","2 đoạn văn, 2 sơ đồ","#c72a72",IC.fill,"kh","fill",f0,FILL.length],
-kpair:["Nối cột","3 bảng","#7a35b8",IC.pair,"kh","pair",p0,PAIR.length],
-kexam:["Thi thử",EX,INK,"","kh","exam"]};
+k3:["Thực vật, động vật","Chọn ABC, 9 câu","#177a3c",IC.leaf,"kh","mc",m2,m3],
+ktf:["Đúng hay sai",t3-t0+" câu","#1c62c9",IC.tf,"kh","tf",t0,t3],
+kfill:["Điền từ, sơ đồ","2 đoạn văn, 2 sơ đồ","#c72a72",IC.fill,"kh","fill",f0,f3],
+kpair:["Nối cột","3 bảng","#7a35b8",IC.pair,"kh","pair",p0,p3],
+kexam:["Thi thử",EX,INK,"","kh","exam"],
+c1:["Chọn ABC","6 câu","#c93a26",IC.mc,"cn","mc",m3,m4],
+ctf:["Đúng hay sai","4 câu","#1c62c9",IC.tf,"cn","tf",t3,TF.length],
+cfill:["Điền từ, xếp bước","2 bài","#c72a72",IC.fill,"cn","fill",f3,FILL.length],
+cpair:["Nối cột","1 bảng","#177a3c",IC.pair,"cn","pair",p3,PAIR.length],
+cexam:["Thi thử",EX,INK,"","cn","exam"],
+h1:["Máy tính, Internet","Chọn ABC, câu 1 đến 9","#0b6f86",IC.may,"th","mc",m4,m5],
+h2:["Tệp, phần mềm, trình chiếu","Chọn ABC, câu 10 đến 20","#b84a08",IC.tep,"th","mc",m5,MC.length],
+texam:["Thi thử",EX,INK,"","th","exam"]};
+// thi thử của từng môn lấy câu trong khoảng: [chọn ABC], [đúng sai]
+const THI={sd:[[0,m0],[0,t0]],kh:[[m0,m3],[t0,t3]],cn:[[m3,m4],[t3,TF.length]],th:[[m4,MC.length],[0,0]]};
 const COL=["#c93a26","#1c62c9","#177a3c","#a92d8c"];
 let best={};try{best=JSON.parse(localStorage.getItem("nghe-sao"))||{}}catch{}
 let sub="sd";try{if(localStorage.getItem("nghe-mon")=="kh")sub="kh"}catch{}
@@ -340,14 +398,16 @@ function home(){const stay=!$("#home").hidden;hush();S=T=null;$("#play").hidden=
  for(const k in SUB)$("#mon-"+k).onclick=()=>{sub=k;try{localStorage.setItem("nghe-mon",k)}catch{}home();$("#mon-"+k).focus({preventScroll:true})};
  const tl=TULUAN.filter(x=>x.m==sub),good=tl.filter(x=>(tlp[x.id]?.d??0)>=8).length;
  const pen=`<button id="tuluan" style="background:#0b6f86;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 12px">${IC.pen}<span>Tự luận<small style="display:block">${tl.length} câu: đọc bài, xem hình, trả bài. ${good?`Đã giỏi ${good} câu`:""}</small></span></button>`;
- $("#menu").innerHTML=pen+mine.map(([k,[t,d,c,i]])=>`<button id="${k}" style="background:${c}">${i}<span>${t}</span><small>${d}</small>${stars(best[k]||0)}</button>`).join("");
- for(const [k] of mine)$("#"+k).onclick=()=>start(k);$("#tuluan").onclick=()=>{T={m:sub,i:null,tab:0,cv:0};list()};if(!stay)scrollTo(0,0)}
+ const kt=KIENTHUC.filter(x=>x.m==sub).length;
+ const doc=kt?`<button id="kthuc" style="background:#6b3fa0;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 12px">${IC.sach}<span>Kiến thức cần nhớ<small style="display:block">${kt} bài: đọc lại bài và nghe đọc</small></span></button>`:"";
+ $("#menu").innerHTML=doc+pen+mine.map(([k,[t,d,c,i]])=>`<button id="${k}" style="background:${c}">${i}<span>${t}</span><small>${d}</small>${stars(best[k]||0)}</button>`).join("");
+ for(const [k] of mine)$("#"+k).onclick=()=>start(k);if(kt)$("#kthuc").onclick=()=>lesson(sub,0);$("#tuluan").onclick=()=>{T={m:sub,i:null,tab:0,cv:0};list()};if(!stay)scrollTo(0,0)}
 const four=()=>mix([0,1,2,3]);
 function start(g,qs){
  T=null;
  const [,,,,su,ty,lo,hi]=G[g];
  const all=(t,a,b)=>mix(Array.from({length:b-a},(_,k)=>[t,a+k,t=="fill"?four():mix([0,...mix([1,2,3]).slice(0,2)])]));
- qs??=ty=="exam"?mix([...all("mc",...(su=="sd"?[0,m0]:[m0,MC.length])).slice(0,6),...all("tf",...(su=="sd"?[0,t0]:[t0,TF.length])).slice(0,4)]):ty=="mc"||ty=="tf"?all(ty,lo,hi):all(ty,lo,hi).sort((x,y)=>x[1]-y[1]);
+ qs??=ty=="exam"?(tf=>mix([...tf,...all("mc",...THI[su][0]).slice(0,10-tf.length)]))(all("tf",...THI[su][1]).slice(0,4)):ty=="mc"||ty=="tf"?all(ty,lo,hi):all(ty,lo,hi).sort((x,y)=>x[1]-y[1]);
  S={g,qs,i:0,pts:0,bad:[],retry:arguments.length>1};show()}
 function show(){
  $("#home").hidden=true;$("#play").hidden=false;$("#play").style.setProperty("--c",G[S.g][2]);
@@ -391,7 +451,7 @@ function fill([,i,ord]){
 
 let redraw=()=>{};
 function pair([,i]){
- const [title,ps,extra]=PAIR[i],L=mix(ps.map((_,k)=>k)),Rr=mix([...ps.map((_,k)=>k),-1]),done=[];let a=null,b=null,miss=0;
+ const [title,ps,extra]=PAIR[i],L=mix(ps.map((_,k)=>k)),Rr=mix([...ps.map((_,k)=>k),...(extra?[-1]:[])]),done=[];let a=null,b=null,miss=0;
  stage.innerHTML=card("Chạm một ô bên trái, rồi chạm ô phù hợp bên phải",`<h2>${title}</h2>`)+`<div class="cols"><svg aria-hidden="true"></svg><div>${L.map(k=>`<button data-k="${k}">${ps[k][0]}</button>`).join("")}</div><div>${Rr.map(k=>`<button data-k="${k}">${k<0?extra:ps[k][1]}</button>`).join("")}</div></div>`;
  const box=$(".cols"),[l,r]=box.querySelectorAll("div"),svg=box.querySelector("svg");
  redraw=()=>{if(!box.isConnected)return;const o=box.getBoundingClientRect();svg.innerHTML=done.map(([x,y],k)=>{const p=x.getBoundingClientRect(),q=y.getBoundingClientRect(),x1=p.right-o.left,y1=p.top+p.height/2-o.top,x2=q.left-o.left,y2=q.top+q.height/2-o.top;return `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#ffe14a" stroke-width="7" stroke-linecap="round"/><circle cx="${x1}" cy="${y1}" r="8" fill="#fff"/><circle cx="${x2}" cy="${y2}" r="8" fill="#fff"/>`}).join("")};
@@ -442,6 +502,13 @@ function essay(keep){
  if(T.tab==0)readPane(x);if(T.tab==1)coverPane();if(T.tab==2)writePane(x,p);
  if(!keep)scrollTo(0,0)}
 
+// Kiến thức cần nhớ: mỗi lần một bài trong đề cương
+function lesson(m,i){
+ hush();S=T=null;const ls=KIENTHUC.filter(x=>x.m==m),x=ls[i];setTop(i+1,ls.length);
+ stage.innerHTML=card(x.c||"Kiến thức cần nhớ",`<h2>${x.t}</h2>`)+`<div class="sheet" style="margin-top:14px"><div class="ans">${x.a.map(l=>`<p>${bold(l)}</p>`).join("")}</div><div class="tools"><button class="sound" id="hear">Đọc bé nghe</button><button id="slow" aria-pressed="false">Đọc chậm</button></div><p class="note" id="msg" role="status" hidden></p></div><div class="nav"><button id="prev" ${i?"":"disabled"}>Bài trước</button><button id="nxt">${i+1<ls.length?"Bài sau":"Xong, về trang chính"}</button></div>`;
+ $("#prev").onclick=()=>lesson(m,i-1);$("#nxt").onclick=()=>i+1<ls.length?lesson(m,i+1):home();
+ T={m,i:null,tab:0,cv:0};readPane(x);T.doc=true;scrollTo(0,0)}
+
 // Che và mở bài
 function coverPane(){
  const ps=[...stage.querySelectorAll(".ans p")],ms=[...stage.querySelectorAll(".ans mark")],pic=[...stage.querySelectorAll(".pic1")];
@@ -478,7 +545,7 @@ function listenSR(fail){
 const synth=window.speechSynthesis;synth?.getVoices();
 const hush=()=>{talk++;try{synth?.cancel()}catch{}try{tts?.stop()?.catch?.(()=>{})}catch{}unhear()};
 function readPane(x){
- const btn=$("#hear"),ps=[...stage.querySelectorAll(".ans p")],lines=x.a.map(l=>l.replace(/\*\*/g,"").replace(/…/g,"").replace(/\(3147 m\)/,", 3147 mét,").replace(/ cm/g," xăng ti mét"));
+ const btn=$("#hear"),ps=[...stage.querySelectorAll(".ans p")],lines=x.a.map(l=>l.replace(/\*\*/g,"").replace(/…/g,"").replace(/\(3147 m\)/,", 3147 mét,").replace(/ cm/g," xăng ti mét").replace(/\s*→\s*/g,", "));
  let on=false;const mark=k=>ps.forEach((e,j)=>e.classList.toggle("say",j==k));
  const msg=t=>{const m=$("#msg");if(m&&btn.isConnected){m.hidden=!t;m.textContent=t}};
  const off=()=>{on=false;if(btn.isConnected){btn.textContent="Đọc bé nghe";mark(-1)}};
@@ -546,7 +613,7 @@ window.claude?.use?.("dictation").then(d=>{if(!d)return;mic=d;
 
 $("#exit").onclick=()=>T&&T.i!=null?list():home();
 const h=window.claude?.hot;h?.snapshot?.(()=>({S,T}));
-const boot=d=>{home();if(G[d?.S?.g]&&d.S.qs){S=d.S;sub=G[S.g][4];show()}else if(d?.T&&SUB[d.T.m]){T=d.T;sub=T.m;T.i!=null&&mineT()[T.i]?essay():list()}};
+const boot=d=>{home();if(G[d?.S?.g]&&d.S.qs){S=d.S;sub=G[S.g][4];show()}else if(d?.T&&!d.T.doc&&SUB[d.T.m]){T=d.T;sub=T.m;T.i!=null&&mineT()[T.i]?essay():list()}};
 h?.ready?h.ready(boot):boot(h?.data);
 }
 </script></body></html>
